@@ -27,10 +27,15 @@
       h2 { margin: 2.25rem 0 .7rem; font-size: 1.25rem; font-weight: 650; line-height: 1.4; }
       p { margin: 0 0 1rem; }
       code { font-size: .9em; overflow-wrap: anywhere; }
+      #delete-game-profile { scroll-margin-top: 1.25rem; }
+      .deletion-panel { margin-block: 1rem 1.5rem; padding: clamp(1rem, 4vw, 1.75rem); border: 1px solid #d5c6a4; border-radius: .5rem; background: #fbf8ee; color: #242118; }
+      .deletion-panel iframe { display: block; width: 100%; border: 0; }
+      .deletion-panel p:last-child { margin-bottom: 0; }
       footer { padding-block: 1.5rem; border-top: 1px solid #e8e8e8; color: #595959; font-size: .875rem; }
       footer p { margin: 0; }
-      @media print { .site-header, footer { display: none; } main { padding-block: 0; } h2 { break-after: avoid; } }
+      @media print { .site-header, .deletion-panel, footer { display: none; } main { padding-block: 0; } h2 { break-after: avoid; } }
     </style>
+    <script async src="https://tally.so/widgets/embed.js"></script>
   </head>
   <body>
     <header class="site-header">
@@ -40,7 +45,7 @@
       <article aria-labelledby="policy-title">
         <h1 id="policy-title">Notebook Runner<span>Privacy Policy</span></h1>
         <div class="details">
-          <p class="muted">Last updated: <time datetime="2026-10-29">29 October 2026</time></p>
+          <p class="muted">Last updated: <time datetime="2026-12-07">7 December 2026</time></p>
           <p>This privacy policy applies to Notebook Runner on Android and iOS.</p>
           <p>Developer: Thomas Peire</p>
           <p>Privacy contact: <a href="mailto:notebookrunnergame@gmail.com">notebookrunnergame@gmail.com</a></p>
@@ -71,16 +76,21 @@
       <p>Your local best distance is updated when you beat it, and preferences are updated when you change them. Local records remain until you clear the game&#x27;s storage through your device settings or uninstall the game. Device backups may restore earlier data; use your device or backup provider&#x27;s settings to manage those copies. Clearing app data does not delete the game&#x27;s online profile, scores, relationships or information already processed by Google or Unity.</p>
       <p>Online profile records and the best submitted score are retained while that game profile exists; the current leaderboard has no scheduled reset or score archive. Friend requests, accepted relationships and blocks remain until they are changed, removed or handled through a deletion request. We do not currently apply a fixed inactivity expiry to these game records. Provider security logs and backups follow the providers&#x27; own retention practices. Any information that must be kept for a legal obligation or a justified security purpose is restricted to that purpose; we explain relevant exceptions when handling a request.</p>
       <h2 id="delete-game-profile">Request deletion of your game profile and online data</h2>
-      <p>To request deletion of your Notebook Runner game profile, email <a href="mailto:notebookrunnergame@gmail.com?subject=Notebook%20Runner%20profile%20deletion">notebookrunnergame@gmail.com</a> with the subject <strong>Notebook Runner profile deletion</strong>. Include your full current friend code from Profile so we can locate the game profile. If you have lost access, explain that in your message. You can reach this section from the game&#x27;s Profile &gt; Privacy and account &gt; Request deletion action. You can also use this request route without reinstalling or opening the game.</p>
-      <p>The request covers the game player profile, public nickname/friend code, leaderboard score and associated friendship, request and block records. A public friend code identifies the profile but is not proof that you own it. We may ask for a reasonable way to verify ownership before deleting another person&#x27;s records. Never send a password, authentication token or session token. This is a request process, not an immediate in-game erase button. We acknowledge receipt, explain any ownership check and provide the expected completion timing. If additional provider assistance is needed, we keep you informed about progress and completion. We may ask Unity to assist with records that the service tools cannot fully remove. We explain the scope completed and any required retention exception in our reply.</p>
+      <p>You can request deletion here, even if you no longer have Notebook Runner installed. The request covers your online game profile, public nickname and friend code, leaderboard score, friends, friend requests and blocks.</p>
+      <div class="deletion-panel">
+        <iframe src="https://tally.so/embed/9NWdb5?alignLeft=1&amp;transparentBackground=1&amp;dynamicHeight=1" title="Notebook Runner profile deletion request" loading="lazy" height="540" referrerpolicy="no-referrer"></iframe>
+        <p><a href="https://tally.so/r/9NWdb5">Open the deletion form on Tally</a></p>
+      </div>
+      <p>We reply by email with next steps and an estimated completion date. A public friend code helps us find the profile. We may ask for a separate ownership check before deleting it. Keep your password and sign-in codes private. We’ll confirm when deletion is complete and explain any records we must retain. If Unity’s help is needed, we’ll keep you updated.</p>
       <p>Game-profile deletion does not itself erase local app storage or copies held by apps to which you shared a score card. Clear the app's storage or uninstall it to remove local records, and manage device backups separately. To delete the separate Unity Player Account, use <a href="https://player-account.unity.com/delete-account">Unity&#x27;s account deletion page</a> or contact <a href="mailto:unity-player-login-privacy@unity3d.com">unity-player-login-privacy@unity3d.com</a>. That account may serve other games. Request Notebook Runner game-data deletion separately; deleting a Unity login alone does not guarantee that every leaderboard or relationship record has been removed.</p>
       <h2>Your privacy rights</h2>
       <p>Contact the privacy email above to request access, correction or deletion of the personal information we handle, or to raise an objection or other applicable privacy request. Available rights depend on the laws that apply to you. You may also complain to your local data protection authority. We use game-profile data to provide the online features and use limited support and security information to respond to requests and protect the service. Advertising choices are handled as described above. Google and Unity may process information in countries outside your own under their published privacy notices and applicable safeguards.</p>
       <h2>Support and platform services</h2>
       <p>If you email us, we receive your email address and the information you choose to include. We use it to respond to your request, restrict access to people who need to handle it, and retain it only as long as needed for that purpose or to meet applicable legal obligations. Contact the privacy email above to ask about or request deletion of support correspondence.</p>
+      <p>We use Tally to host the deletion form. Tally processes your contact email and any friend code you provide so we can handle your request and verify the profile. Read <a href="https://tally.so/help/gdpr">how Tally handles form data</a>.</p>
       <p>Apple's App Store and iOS, and Google Play and Android, may process installation information, diagnostics, reviews and other platform information under their own settings and policies. These platform services are separate from the game itself.</p>
       <h2>Reading this policy online</h2>
-      <p>This privacy page is hosted on GitHub Pages. When you visit it, GitHub may process technical request information such as your IP address to deliver and protect the website under its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>. This page does not include advertising, analytics scripts or tracking pixels.</p>
+      <p>This privacy page is hosted on GitHub Pages. When you visit it, GitHub may process technical request information such as your IP address to deliver and protect the website under its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>. Tally may also process technical request information when the embedded form loads.</p>
       <h2>Changes to this policy</h2>
       <p>We will update this policy when the game&#x27;s data practices change, including before introducing purchases or additional online services.</p>
       </article>
