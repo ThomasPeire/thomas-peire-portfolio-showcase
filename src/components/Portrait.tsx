@@ -1,4 +1,4 @@
-// The outline follows the photo in its original 1279 × 1920 coordinate system.
+// The outline follows the photo in its original 1024 × 1536 coordinate system.
 const Portrait = () => (
   <svg
     className="portrait"
@@ -9,16 +9,22 @@ const Portrait = () => (
     <defs>
       <clipPath id="silhouette">
         <path d="
-          M324 760 Q326 700 345 622 C356 550 380 520 405 508
-          C445 490 483 472 493 464 Q498 456 511 452 L513 418
-          Q506 407 504 385 Q494 390 489 367 Q481 333 490 327
-          C493 296 482 282 487 256 Q490 241 508 228
-          Q515 220 535 215 L532 214 Q542 211 553 212
-          Q560 207 572 209 L570 207 Q590 208 606 218
-          Q620 216 632 233 Q641 241 643 255 Q651 272 646 321
-          Q654 322 652 339 L648 364 Q646 378 638 377
-          Q637 396 631 410 L631 452 Q642 453 650 463
-          C673 474 706 486 729 495 C774 515 797 562 810 631 L831 760Z"
+          M193 590 Q208 497 246 414 Q264 394 285 386
+          Q318 369 344 358 Q352 355 359 346 Q365 339 376 336
+          Q379 317 375 290 Q368 278 367 263
+          Q358 266 356 252 Q348 241 349 220 Q350 215 355 217
+          Q348 209 348 189 L346 176 Q349 179 347 170
+          Q346 164 348 161 L346 156 L351 159
+          Q348 151 353 143 L356 145 Q359 135 368 129
+          Q373 125 374 119 L376 123 Q379 116 389 115
+          L386 113 Q396 114 408 109 L407 111
+          Q417 108 427 109 L423 106 Q430 108 434 108
+          L433 106 Q440 110 446 110 Q452 116 466 121
+          Q486 135 489 152 L491 153 Q500 174 500 196
+          Q502 202 498 216 Q506 218 500 235 Q497 256 487 254
+          Q488 271 483 286 L483 326 Q483 332 490 336
+          Q504 338 516 352 Q556 375 592 394
+          Q613 404 622 431 Q652 495 664 590Z"
         />
       </clipPath>
       <clipPath id="bust">
@@ -40,10 +46,10 @@ const Portrait = () => (
     <circle cx="290" cy="270" r="220" fill="url(#dots)" mask="url(#shading)" />
     <g clipPath="url(#bust)">
       <image
-        href="/lovable-uploads/bf2ba6c5-4aec-4045-a754-d8261266b665.png"
-        width="1279"
-        height="1920"
-        transform="translate(-248 -183) scale(.94)"
+        href="/thomas.jpg"
+        width="1024"
+        height="1536"
+        transform="translate(-146 -92) scale(1.025)"
         clipPath="url(#silhouette)"
       />
     </g>
@@ -51,9 +57,7 @@ const Portrait = () => (
     <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
       <path strokeWidth="6" d="m391 53 13-38m6 51 35-31m-21 51 36-9" />
       <path strokeWidth="3.5" d="M5 160C37 143 96 87 69 75c-22-10-35 57 29 43q22-5 54-39m-31 6 34-10-6 33" />
-      <path strokeWidth="4" d="M501 324q2 34 31 39-30 3-34 34-2-29-30-36 29-3 33-37Z" fill="var(--paper)" />
     </g>
-    <path d="M531 299q1 18 17 20-15 2-18 17-1-15-16-18 15-2 17-19Z" fill="currentColor" />
   </svg>
 );
 

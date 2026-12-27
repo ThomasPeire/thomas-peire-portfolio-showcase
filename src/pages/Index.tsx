@@ -3,6 +3,7 @@ import { ThemeProvider, useTheme } from 'next-themes';
 import About from '@/components/About';
 import Contact from '@/components/Contact';
 import Hero from '@/components/Hero';
+import Homelab from '@/components/Homelab';
 import Projects from '@/components/Projects';
 
 function ThemeToggle() {
@@ -31,6 +32,7 @@ const Index = () => (
           </a>
           <nav aria-label="Main">
             <a href="#projects">Projects</a>
+            <a href="#homelab">Homelab</a>
             <a href="#about">About</a>
             <a href="#contact">Contact</a>
           </nav>
@@ -39,6 +41,7 @@ const Index = () => (
         <main>
           <Hero />
           <Projects />
+          <Homelab />
           <About />
         </main>
         <Contact />
