@@ -15,6 +15,7 @@ const Contact = () => (
     <div className="colophon">
       <span>© {new Date().getFullYear()} Thomas Peire</span>
       <nav aria-label="Privacy policies">
+        <a href="/privacy/">Website privacy</a>
         <a href="/paws-and-pines/privacy/">Paws &amp; Pines privacy</a>
         <a href="/notebook-runner/privacy/">Notebook Runner privacy</a>
       </nav>

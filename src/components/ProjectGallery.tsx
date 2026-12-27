@@ -27,8 +27,12 @@ function GalleryContent({ project }: { project: Project }) {
   const ZoomIcon = zoomed ? ZoomOut : ZoomIn;
 
   function show(next: number) {
-    setIndex((next + count) % count);
+    const position = (next + count) % count;
+    setIndex(position);
     setZoomed(false);
+    if (position !== index) {
+      window.umami?.track('View screenshot', { project: name, screenshot: screenshots[position].label });
+    }
   }
 
   return (
@@ -92,7 +96,14 @@ function GalleryContent({ project }: { project: Project }) {
       {links && (
         <div className="gallery-links">
           {links.map(({ label, href }) => (
-            <a key={href} href={href}>{label} <ArrowUpRight size={17} aria-hidden="true" /></a>
+            <a
+              key={href}
+              href={href}
+              data-umami-event={href.startsWith('https://github.com/') ? 'GitHub' : label}
+              data-umami-event-project={name}
+            >
+              {label} <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
           ))}
         </div>
       )}
@@ -103,7 +114,14 @@ function GalleryContent({ project }: { project: Project }) {
 export default function ProjectGallery({ project, children }: { project: Project; children: ReactElement }) {
   return (
     <Dialog.Root>
-      <Dialog.Trigger asChild>{children}</Dialog.Trigger>
+      <Dialog.Trigger
+        asChild
+        data-umami-event="Open project"
+        data-umami-event-project={project.name}
+        data-umami-event-screenshot={project.screenshots[0].label}
+      >
+        {children}
+      </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="gallery-overlay">
           <GalleryContent project={project} />

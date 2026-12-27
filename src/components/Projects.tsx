@@ -142,7 +142,7 @@ const Projects = () => (
   <section id="projects" className="portfolio-section" aria-labelledby="projects-title">
     <div className="section-heading">
       <h2 id="projects-title">Selected projects</h2>
-      <a className="github-link" href="https://github.com/ThomasPeire?tab=repositories">
+      <a className="github-link" href="https://github.com/ThomasPeire?tab=repositories" data-umami-event="GitHub">
         More on GitHub <ArrowUpRight size={18} aria-hidden="true" />
       </a>
     </div>
@@ -168,7 +168,7 @@ const Projects = () => (
     <ul className="experiments">
       {experiments.map(({ name, href, description }) => (
         <li key={name}>
-          <a href={href}>
+          <a href={href} data-umami-event="GitHub" data-umami-event-project={name}>
             <strong>{name}</strong>
             <span>{description}</span>
             <ArrowUpRight size={19} aria-hidden="true" />
