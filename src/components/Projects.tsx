@@ -11,11 +11,25 @@ const projects: (Project & { image: string })[] = [
     screenshots: [
       {
         src: '/screenshots/peerctx-terminal.webp',
+        label: 'Sync instructions',
         alt: 'Terminal output showing three instruction files changing from update to up to date.',
-        caption: 'I changed one rule in a demo repo. Running peerctx status showed which files would change, then peerctx sync updated all three.',
+        caption: 'I changed one rule in a demo repo. The status check flagged three files, and one sync updated all three.',
+      },
+      {
+        src: '/screenshots/peerctx-scope.webp',
+        label: 'Folder rules',
+        alt: 'The peerctx where command lists the rules for the homelab folder above two global files.',
+        caption: 'Inside the homelab folder, the agent picks up an extra rule to use demo data in public examples.',
+      },
+      {
+        src: '/screenshots/peerctx-style.webp',
+        label: 'C# formatting',
+        alt: 'Two peerctx commands generate indentation and brace settings in an .editorconfig file.',
+        caption: 'I picked four spaces and opening braces on a new line. The generated .editorconfig gives my C# editor the same rules.',
       },
       {
         src: '/screenshots/peerctx-docs.webp',
+        label: 'Documentation',
         alt: 'The peerctx documentation shows a stack of rules from global to team level.',
         caption: 'I can keep general preferences on every machine and limit project rules to the repo where they apply.',
       },
@@ -34,13 +48,33 @@ const projects: (Project & { image: string })[] = [
     screenshots: [
       {
         src: '/screenshots/peerlab-dashboard.webp',
+        label: 'Dashboard',
         alt: 'Peerlab overview with an address conflict, four simulated hosts and a CPU graph.',
         caption: 'In this simulation, two devices claim the same address. Peerlab groups the evidence and opens a ticket for review.',
       },
       {
+        src: '/screenshots/peerlab-tickets.webp',
+        label: 'Incident tickets',
+        alt: 'Five tickets with owners, priorities and statuses, including an open IP conflict.',
+        caption: 'The address conflict is still open. I can see who’s investigating it and which incidents have already cleared.',
+      },
+      {
         src: '/screenshots/peerlab-temperature.webp',
+        label: 'Host temperature',
         alt: 'Host temperature chart showing a jump past 80 °C and a list of guests.',
         caption: 'In the demo, a host crosses the temperature threshold. Its CPU history and guest list help narrow down where to look first.',
+      },
+      {
+        src: '/screenshots/peerlab-storage.webp',
+        label: 'Storage history',
+        alt: 'A sawtooth chart of disk usage rising from about 69% to 73% over 30 days.',
+        caption: 'The daily dips look reassuring in isolation. Zoom out to a month and it’s clear the disk is filling up.',
+      },
+      {
+        src: '/screenshots/peerlab-backups.webp',
+        label: 'Backup checks',
+        alt: 'Backup history for virtual machines and containers, including retention and restore tests.',
+        caption: 'Two guests have too few backups. The restore column also tells me which backups I’ve successfully tested.',
       },
     ],
   },
@@ -48,18 +82,44 @@ const projects: (Project & { image: string })[] = [
     name: 'Thuis',
     image: 'thuis',
     description: 'I built a dashboard for Home Assistant around a 3D model of my house. Pick a room to dim the lights, adjust the heating or see what’s playing.',
-    detail: 'Thuis means “at home” in Dutch. These two screens show how I grouped controls by room, using sample data from the dashboard prototype.',
-    stack: 'React / Three.js / Home Assistant',
+    detail: 'I built a WebGL renderer for my house. The sun moves with the time of day, and the weather changes how the roof and garden look. The readings here are simulated.',
+    stack: 'React / WebGL 2 / Home Assistant',
     screenshots: [
       {
+        src: '/screenshots/thuis-winter.webp',
+        label: '3D winter render',
+        alt: 'A 3D view of a brick house at dusk with snow on the roof and warm light in the windows.',
+        caption: 'I can simulate a snow shower to check how the light catches the roof tiles and solar panels at dusk.',
+      },
+      {
+        src: '/screenshots/thuis-daylight.webp',
+        label: '3D dashboard',
+        alt: 'The same house in daylight, with floor controls on the left and Home Assistant shortcuts on the right.',
+        caption: 'In the dashboard I can rotate the house, zoom in and pick a floor to see the controls for its rooms.',
+      },
+      {
         src: '/screenshots/thuis-climate.webp',
+        label: 'Room temperatures',
         alt: 'Room temperatures, humidity and a 24-hour temperature graph in the Thuis demo.',
         caption: 'The living room is still just below its target. The last 24 hours show how quickly it’s warming up.',
       },
       {
         src: '/screenshots/thuis-lights.webp',
+        label: 'Lighting',
         alt: 'Demo lighting controls with a room list, dimmer and individual lamps.',
         caption: 'I can switch off a whole floor, dim a group or pick out a single lamp without leaving the room view.',
+      },
+      {
+        src: '/screenshots/thuis-media.webp',
+        label: 'Multiroom audio',
+        alt: 'A media player with a group volume slider and separate controls for two speakers.',
+        caption: 'The dining room speaker and a portable speaker are playing together. I can turn one down without changing the other.',
+      },
+      {
+        src: '/screenshots/thuis-energy.webp',
+        label: 'Energy use',
+        alt: 'The last 15 minutes of power demand alongside seven days of energy use and estimated costs.',
+        caption: 'The solar panels are producing more than the house needs. The weekly view shows how much power went back to the grid.',
       },
     ],
   },
@@ -94,9 +154,9 @@ const Projects = () => (
           </div>
           <h3>
             <ProjectGallery project={project}>
-              <button type="button" aria-label={`View ${project.name} screenshots`}>
+              <button type="button">
                 {project.name}
-                <span><Images size={17} aria-hidden="true" /> Screenshots</span>
+                <span><Images size={17} aria-hidden="true" /> {project.screenshots.length} screenshots</span>
               </button>
             </ProjectGallery>
           </h3>

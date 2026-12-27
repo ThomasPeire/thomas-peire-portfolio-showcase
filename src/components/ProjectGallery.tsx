@@ -4,6 +4,7 @@ import { useState, type ReactElement } from 'react';
 
 type Screenshot = {
   src: string;
+  label: string;
   alt: string;
   caption: string;
 };
@@ -21,12 +22,12 @@ function GalleryContent({ project }: { project: Project }) {
   const { name, detail, screenshots, links } = project;
   const [index, setIndex] = useState(0);
   const [zoomed, setZoomed] = useState(false);
-  const { src, alt, caption } = screenshots[index];
+  const { src, alt } = screenshots[index];
   const count = screenshots.length;
   const ZoomIcon = zoomed ? ZoomOut : ZoomIn;
 
-  function move(offset: number) {
-    setIndex(current => (current + offset + count) % count);
+  function show(next: number) {
+    setIndex((next + count) % count);
     setZoomed(false);
   }
 
@@ -35,8 +36,8 @@ function GalleryContent({ project }: { project: Project }) {
       className="portfolio gallery"
       onKeyDown={event => {
         if (zoomed || count === 1) return;
-        if (event.key === 'ArrowLeft') move(-1);
-        if (event.key === 'ArrowRight') move(1);
+        if (event.key === 'ArrowLeft') show(index - 1);
+        if (event.key === 'ArrowRight') show(index + 1);
       }}
     >
       <div className="gallery-header">
@@ -44,33 +45,49 @@ function GalleryContent({ project }: { project: Project }) {
         <Dialog.Close aria-label="Close gallery"><X size={22} /></Dialog.Close>
       </div>
       <Dialog.Description>{detail}</Dialog.Description>
-      <div className="gallery-frame" key={src} data-zoomed={zoomed}>
+      <div className="gallery-frame" data-zoomed={zoomed}>
         <button
           type="button"
           className="gallery-image"
           aria-label={zoomed ? 'Zoom out' : 'Zoom in'}
           onClick={() => setZoomed(!zoomed)}
         >
-          <img src={src} alt={alt} />
+          <img key={src} src={src} alt={alt} />
           <ZoomIcon size={19} aria-hidden="true" />
         </button>
       </div>
-      <div className="gallery-footer">
-        <div aria-live="polite" aria-atomic="true">
-          <span className="sr-only">{alt} </span>
-          {caption}
+      {count > 1 && (
+        <div className="gallery-steps" role="group" aria-label="Choose a screenshot">
+          <button type="button" aria-label="Previous screenshot" onClick={() => show(index - 1)}>
+            <ArrowLeft size={18} />
+          </button>
+          {screenshots.map((shot, position) => (
+            <button
+              key={shot.src}
+              type="button"
+              className="gallery-thumb"
+              aria-pressed={index === position}
+              aria-label={shot.label}
+              title={shot.label}
+              onClick={() => show(position)}
+            >
+              <img src={shot.src} alt="" />
+            </button>
+          ))}
+          <button type="button" aria-label="Next screenshot" onClick={() => show(index + 1)}>
+            <ArrowRight size={18} />
+          </button>
         </div>
-        {count > 1 && (
-          <div className="gallery-steps">
-            <button type="button" aria-label="Previous screenshot" onClick={() => move(-1)}>
-              <ArrowLeft size={18} />
-            </button>
-            <span className="mono">{index + 1} / {count}</span>
-            <button type="button" aria-label="Next screenshot" onClick={() => move(1)}>
-              <ArrowRight size={18} />
-            </button>
-          </div>
-        )}
+      )}
+      <div className="gallery-footer" aria-live="polite" aria-atomic="true">
+        {count > 1 && <span className="mono">{index + 1} / {count}</span>}
+        <div className="gallery-captions">
+          {screenshots.map((shot, position) => (
+            <span key={shot.src} aria-hidden={position !== index}>
+              <span className="sr-only">{shot.alt} </span>{shot.caption}
+            </span>
+          ))}
+        </div>
       </div>
       {links && (
         <div className="gallery-links">
