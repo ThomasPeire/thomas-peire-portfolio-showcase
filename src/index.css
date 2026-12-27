@@ -431,14 +431,14 @@
 .lab-preview {
   position: relative;
   padding: clamp(1rem, 2.2vw, 2rem);
-  background: #d7ddfa;
+  background: #d9efeb;
   border-radius: 1rem;
   cursor: zoom-in;
 }
 
 .lab-preview img {
   border-radius: 0.45rem;
-  box-shadow: 0 8px 26px #38316024;
+  box-shadow: 0 8px 26px #063c3924;
 }
 
 .lab-preview span, .gallery-image svg {
