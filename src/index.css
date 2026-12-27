@@ -389,16 +389,16 @@
   text-rendering: geometricPrecision;
 }
 
-/* Keep project links above the gallery button's expanded hit area. */
+/* Keep external links above the gallery button's expanded hit area. */
 .project-shortcuts {
   display: flex;
   flex-wrap: wrap;
   gap: 0 0.75rem;
   min-height: 44px;
-  margin-top: 0.85rem;
+  margin-top: 0.4rem;
 }
 
-.project-shortcuts a, .project-meta .case-link {
+.project-shortcuts a {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -409,12 +409,7 @@
   font-weight: 600;
 }
 
-.project-meta .case-link {
-  margin-block: -13px;
-  white-space: nowrap;
-}
-
-.project-shortcuts a:hover, .case-link:hover {
+.project-shortcuts a:hover {
   text-decoration: underline;
 }
 

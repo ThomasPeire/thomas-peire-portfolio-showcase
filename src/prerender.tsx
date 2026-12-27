@@ -2,8 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { renderToStaticMarkup, renderToString } from 'react-dom/server';
 import App from './App';
-import { languages, pagePaths, pages, translator, type Language, type Page } from './lib/language';
-import { peerctxHeadline, peerctxRepository } from './lib/peerctx';
+import { portfolioPaths, translator, type Language } from './lib/language';
 
 const origin = 'https://www.thomaspeire.be';
 const template = readFileSync('dist/index.html', 'utf8');
@@ -12,8 +11,9 @@ if (!template.includes('<div id="root"></div>') || !template.includes('<title>Th
   throw new Error('Expected the empty Vite template. Run npm run build to regenerate it.');
 }
 
-function homeMetadata(language: Language, url: string) {
+function portfolioHead(language: Language) {
   const t = translator(language);
+  const url = origin + portfolioPaths[language];
   const image = origin + t('/portfolio.png', '/portfolio-nl.png');
   const title = t(
     'Thomas Peire | .NET developer, DevOps engineer & team lead',
@@ -48,68 +48,15 @@ function homeMetadata(language: Language, url: string) {
     },
   };
 
-  return {
-    title, description, image, structuredData: profile,
-    imageAlt: t(
-      'Thomas Peire, full-stack developer and DevOps engineer in Belgium',
-      'Thomas Peire, fullstackontwikkelaar en DevOps-engineer in België',
-    ),
-  };
-}
-
-function peerctxMetadata(language: Language, url: string) {
-  const t = translator(language);
-  const title = `peerctx | ${peerctxHeadline(t)} | Thomas Peire`;
-  const image = origin + t('/peerctx.png', '/peerctx-nl.png');
-  const description = t(
-    'How peerctx syncs a regression test rule across Codex, Claude Code and Antigravity, and what happens when someone edits CLAUDE.md by hand.',
-    'Hoe peerctx één testregel deelt met Codex, Claude Code en Antigravity en wat er gebeurt als iemand CLAUDE.md met de hand wijzigt.',
-  );
-  return {
-    title, description, image,
-    imageAlt: t('peerctx, illustrated by a retro computer', 'peerctx, met een illustratie van een retrocomputer'),
-    structuredData: {
-      '@context': 'https://schema.org',
-      '@type': 'TechArticle',
-      '@id': url + '#article',
-      url,
-      headline: peerctxHeadline(t),
-      description,
-      image,
-      inLanguage: language,
-      author: {
-        '@type': 'Person',
-        '@id': origin + '/#thomas-peire',
-        name: 'Thomas Peire',
-        url: origin + '/',
-      },
-      about: {
-        '@type': 'SoftwareSourceCode',
-        name: 'peerctx',
-        codeRepository: peerctxRepository,
-        programmingLanguage: 'Rust',
-      },
-    },
-  };
-}
-
-function portfolioHead(page: Page, language: Language) {
-  const t = translator(language);
-  const paths = pagePaths[page];
-  const url = origin + paths[language];
-  const { title, description, image, imageAlt, structuredData } = page === 'peerctx'
-    ? peerctxMetadata(language, url)
-    : homeMetadata(language, url);
-
   return (
     <>
       <title>{title}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={url} />
-      <link rel="alternate" hrefLang="en" href={origin + paths.en} />
-      <link rel="alternate" hrefLang="nl" href={origin + paths.nl} />
-      <link rel="alternate" hrefLang="x-default" href={origin + paths.en} />
-      <meta property="og:type" content={page === 'peerctx' ? 'article' : 'website'} />
+      <link rel="alternate" hrefLang="en" href={origin + portfolioPaths.en} />
+      <link rel="alternate" hrefLang="nl" href={origin + portfolioPaths.nl} />
+      <link rel="alternate" hrefLang="x-default" href={origin + portfolioPaths.en} />
+      <meta property="og:type" content="website" />
       <meta property="og:url" content={url} />
       <meta property="og:locale" content={t('en_GB', 'nl_BE')} />
       <meta property="og:locale:alternate" content={t('nl_BE', 'en_GB')} />
@@ -118,10 +65,13 @@ function portfolioHead(page: Page, language: Language) {
       <meta property="og:image" content={image} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content={imageAlt} />
+      <meta property="og:image:alt" content={t(
+        'Thomas Peire, full-stack developer and DevOps engineer in Belgium',
+        'Thomas Peire, fullstackontwikkelaar en DevOps-engineer in België',
+      )} />
       <meta name="twitter:card" content="summary_large_image" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{
-        __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
+        __html: JSON.stringify(profile).replace(/</g, '\\u003c'),
       }} />
     </>
   );
@@ -134,13 +84,11 @@ function renderPage(path: string, language: Language, head: React.ReactElement) 
     .replace('<div id="root"></div>', () => `<div id="root">${renderToString(<App path={path} />)}</div>`);
 }
 
-for (const page of pages) {
-  for (const language of languages) {
-    const path = pagePaths[page][language];
-    const directory = join('dist', path);
-    mkdirSync(directory, { recursive: true });
-    writeFileSync(join(directory, 'index.html'), renderPage(path, language, portfolioHead(page, language)));
-  }
+for (const language of Object.keys(portfolioPaths) as Language[]) {
+  const path = portfolioPaths[language];
+  const directory = join('dist', path);
+  mkdirSync(directory, { recursive: true });
+  writeFileSync(join(directory, 'index.html'), renderPage(path, language, portfolioHead(language)));
 }
 
 writeFileSync('dist/404.html', renderPage('/404.html', 'en', (

@@ -1,12 +1,11 @@
-import { pagePaths, useTranslate, type Translate } from '@/lib/language';
+import { useTranslate, type Translate } from '@/lib/language';
 import { ArrowUpRight, Images } from 'lucide-react';
-import ProjectGallery, { CaseStudyLink, ProjectLinks, type Project } from './ProjectGallery';
+import ProjectGallery, { ProjectLinks, type Project } from './ProjectGallery';
 
 const getProjects = (t: Translate): (Project & { image: string })[] => [
   {
     name: 'peerctx',
     image: 'peerctx',
-    caseStudy: t(pagePaths.peerctx.en, pagePaths.peerctx.nl),
     description: t(
       'peerctx is a Rust CLI that syncs instructions and skills for Codex, Claude Code and Antigravity from one Git repo. Rules can vary by project and machine.',
       'peerctx is een CLI in Rust die instructies en skills voor Codex, Claude Code en Antigravity uit één Git-repo synchroniseert. Regels kunnen per project en machine verschillen.',
@@ -391,7 +390,6 @@ const Projects = () => {
             <p>{project.description}</p>
             <div className="project-meta">
               <span className="mono">{project.stack}</span>
-              <CaseStudyLink project={project} />
             </div>
             <ProjectLinks project={project} compact />
           </li>
