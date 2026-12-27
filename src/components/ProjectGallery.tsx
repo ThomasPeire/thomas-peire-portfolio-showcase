@@ -21,8 +21,9 @@ export type Project = {
   description: string;
   detail: string;
   stack: string;
+  orientation?: 'portrait' | 'landscape';
   screenshots: Screenshot[];
-  links?: (GalleryLabel & { href: string })[];
+  links?: (GalleryLabel & { href: string; icon?: string })[];
 };
 
 function GalleryContent({ project }: { project: Project }) {
@@ -46,6 +47,7 @@ function GalleryContent({ project }: { project: Project }) {
   return (
     <Dialog.Content
       className="portfolio gallery"
+      data-orientation={project.orientation}
       onKeyDown={event => {
         if (zoomed || count === 1) return;
         if (event.key === 'ArrowLeft') show(index - 1);
@@ -103,13 +105,14 @@ function GalleryContent({ project }: { project: Project }) {
       </div>
       {links && (
         <div className="gallery-links">
-          {links.map(({ label, labelNl, href }) => (
+          {links.map(({ label, labelNl, href, icon }) => (
             <a
               key={href}
               href={href}
               data-umami-event={href.startsWith('https://github.com/') ? 'GitHub' : label}
               data-umami-event-project={name}
             >
+              {icon && <img src={icon} width="18" height="18" alt="" />}
               {t(label, labelNl)} <ArrowUpRight size={17} aria-hidden="true" />
             </a>
           ))}

@@ -34,7 +34,7 @@ export function usePortfolioLanguage() {
     if (language === 'nl') {
       document.title = 'Thomas Peire | Fullstackontwikkelaar en DevOps-engineer';
       if (description) {
-        description.content = 'Portfolio van Thomas Peire, .NET-ontwikkelaar en teamlead in België. Ontdek peerctx, Peerlab, Thuis voor Home Assistant en een homelab met vier machines.';
+        description.content = 'Portfolio van Thomas Peire, .NET-ontwikkelaar en teamlead in België. Ontdek peerctx, Peerlab, Thuis voor Home Assistant, Notebook Runner en een homelab met vier machines.';
       }
     }
 

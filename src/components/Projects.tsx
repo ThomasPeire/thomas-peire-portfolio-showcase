@@ -247,6 +247,95 @@ const getProjects = (t: Translate): (Project & { image: string })[] => [
       },
     ],
   },
+  {
+    name: 'Notebook Runner',
+    image: 'notebook-runner',
+    orientation: 'portrait',
+    description: t(
+      'A stick figure races across a notebook while a hand erases the ink line ahead. Tap to jump over the gaps and dodge the eraser.',
+      'Een stokmannetje rent door een schrift. Een hand wist de lijn vlak voor zijn voeten uit. Tik om over de gaten te springen en de gom te ontwijken.',
+    ),
+    detail: t(
+      'The gaps and the timing of the eraser change with every run. The game works offline and saves the longest distance on the device.',
+      'Bij elke poging verschijnen de gaten op andere plaatsen en komt de gom op andere momenten in beeld. Het spel werkt offline en bewaart de beste afstand op het toestel.',
+    ),
+    stack: 'Unity / Android / iOS',
+    screenshots: [
+      {
+        src: '/screenshots/notebook-runner-eraser.webp',
+        label: 'The eraser',
+        labelNl: 'De gom',
+        alt: t(
+          'At 7 metres, a hand rubs out the line just ahead of the runner on squared paper.',
+          'Na 7 meter wist een hand de lijn vlak voor het lopende mannetje uit op ruitjespapier.',
+        ),
+        caption: t(
+          'The gap grows as the hand moves towards the runner. The eraser itself is an obstacle too.',
+          'Het gat wordt groter naarmate de hand dichterbij komt. Ook de gom zelf is een obstakel.',
+        ),
+      },
+      {
+        src: '/screenshots/notebook-runner-jump.webp',
+        label: 'Jump',
+        labelNl: 'Sprong',
+        alt: t(
+          'The runner jumps above the eraser as the distance counter reaches 9 metres.',
+          'Het mannetje springt over de gom terwijl de teller 9 meter aangeeft.',
+        ),
+        caption: t(
+          'One tap starts the jump. Timing the takeoff determines where the runner lands.',
+          'Eén tik volstaat om te springen. Het moment van afzetten bepaalt waar het mannetje landt.',
+        ),
+      },
+      {
+        src: '/screenshots/notebook-runner-gap.webp',
+        label: 'Crossing a gap',
+        labelNl: 'Over het gat',
+        alt: t(
+          'At 61 metres the runner is in midair, with the ink line starting again just ahead.',
+          'Bij 61 meter hangt het mannetje in de lucht. Een eindje verder begint de inktlijn weer.',
+        ),
+        caption: t(
+          'The hand has moved off the page. A few eraser crumbs mark the gap that remains.',
+          'De hand is uit beeld. Een paar kruimels van de gom verraden waar de lijn is uitgewist.',
+        ),
+      },
+      {
+        src: '/screenshots/notebook-runner-record.webp',
+        label: 'Best distance',
+        labelNl: 'Beste afstand',
+        alt: t(
+          'The end screen shows a best distance of 94 metres and a Retry button.',
+          'Het eindscherm toont een record van 94 meter en een knop om opnieuw te spelen.',
+        ),
+        caption: t(
+          'This run ends at 94 metres. A tap on Retry starts the next attempt.',
+          'Deze poging eindigt na 94 meter. Met één tik op Retry begint de volgende.',
+        ),
+      },
+      {
+        src: '/screenshots/notebook-runner-menu.webp',
+        label: 'Start screen',
+        labelNl: 'Startscherm',
+        alt: t(
+          'The Notebook Runner title, best distance and two hand-drawn buttons above the starting line.',
+          'De titel Notebook Runner, de beste afstand en twee getekende knoppen boven de startlijn.',
+        ),
+        caption: t(
+          'The menu sits on the same sheet of paper as the game. Play starts a run without signing in.',
+          'Het menu staat op hetzelfde blad als het spel. Met Play start de eerste poging zonder aanmelding.',
+        ),
+      },
+    ],
+    links: [
+      {
+        label: 'View on Google Play',
+        labelNl: 'Bekijk op Google Play',
+        href: 'https://play.google.com/store/apps/details?id=com.thomaspeire.notebookrunner',
+        icon: '/google-play.svg',
+      },
+    ],
+  },
 ];
 
 const getExperiments = (t: Translate) => [
@@ -291,12 +380,28 @@ const Projects = () => {
               <ProjectGallery project={project}>
                 <button type="button">
                   {project.name}
-                  <span><Images size={17} aria-hidden="true" /> {project.screenshots.length} screenshots</span>
+                  <span className="screenshot-count">
+                    <Images size={17} aria-hidden="true" /> {project.screenshots.length} <span>screenshots</span>
+                  </span>
                 </button>
               </ProjectGallery>
             </h3>
             <p>{project.description}</p>
-            <span className="mono">{project.stack}</span>
+            <div className="project-meta">
+              <span className="mono">{project.stack}</span>
+              {project.links?.map(({ href, label, labelNl, icon }) => icon && (
+                <a
+                  key={href}
+                  className="project-shortcut"
+                  href={href}
+                  title={t(label, labelNl)}
+                  data-umami-event={label}
+                  data-umami-event-project={project.name}
+                >
+                  <img src={icon} width="20" height="20" alt={t(label, labelNl)} />
+                </a>
+              ))}
+            </div>
           </li>
         ))}
       </ul>
