@@ -1,18 +1,17 @@
 import { ArrowLeft } from 'lucide-react';
-import { Link } from 'react-router-dom';
 
 const GemeenteInfo = () => {
   return (
     <div className="min-h-screen flex flex-col">
       {/* Header */}
       <header className="flex items-center gap-4 px-6 sm:px-8 py-4 border-b border-border">
-        <Link
-          to="/"
+        <a
+          href="/nl/"
           className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          Back
-        </Link>
+          Terug
+        </a>
         <p className="text-sm font-semibold text-foreground">
           Lokale informatie in jouw gemeente
         </p>

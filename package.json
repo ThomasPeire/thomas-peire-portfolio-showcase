@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && cp dist/index.html dist/404.html",
-    "build:dev": "vite build --mode development",
+    "build": "vite build && npm run prerender && npm run test:seo",
+    "prerender": "vite build --ssr src/prerender.tsx --outDir dist-ssr && node dist-ssr/prerender.js",
+    "test:seo": "node --test tests/seo.test.mjs",
+    "build:dev": "vite build --mode development && npm run prerender",
     "lint": "eslint .",
     "preview": "vite preview"
   },

@@ -1,14 +1,14 @@
 import { useTranslate, type Translate } from '@/lib/language';
 import { ArrowUpRight, Images } from 'lucide-react';
-import ProjectGallery, { type Project } from './ProjectGallery';
+import ProjectGallery, { ProjectLinks, type Project } from './ProjectGallery';
 
 const getProjects = (t: Translate): (Project & { image: string })[] => [
   {
     name: 'peerctx',
     image: 'peerctx',
     description: t(
-      'One command syncs instructions and skills for Codex, Claude Code and Antigravity from a single Git repo. The rules can vary by project and machine.',
-      'Met één commando krijgen Codex, Claude Code en Antigravity hun instructies en skills uit dezelfde Git-repo. De regels kunnen per project en machine verschillen.',
+      'peerctx is a Rust CLI that syncs instructions and skills for Codex, Claude Code and Antigravity from one Git repo. Rules can vary by project and machine.',
+      'peerctx is een CLI in Rust die instructies en skills voor Codex, Claude Code en Antigravity uit één Git-repo synchroniseert. Regels kunnen per project en machine verschillen.',
     ),
     detail: t(
       'The Rust CLI combines general preferences with rules for the current machine, folder and project. It writes the result to the files each agent reads, such as AGENTS.md and CLAUDE.md.',
@@ -70,8 +70,8 @@ const getProjects = (t: Translate): (Project & { image: string })[] => [
       },
     ],
     links: [
-      { label: 'Read the docs', labelNl: 'Lees de documentatie', href: 'https://peerctx.thomaspeire.be/' },
-      { label: 'View on GitHub', labelNl: 'Bekijk op GitHub', href: 'https://github.com/ThomasPeire/peerctx' },
+      { shortcut: t('Docs', 'Documentatie'), label: 'Read the docs', labelNl: 'Lees de documentatie', href: 'https://peerctx.thomaspeire.be/' },
+      { shortcut: 'GitHub', label: 'View on GitHub', labelNl: 'Bekijk op GitHub', href: 'https://github.com/ThomasPeire/peerctx' },
     ],
   },
   {
@@ -329,6 +329,7 @@ const getProjects = (t: Translate): (Project & { image: string })[] => [
     ],
     links: [
       {
+        shortcut: 'Google Play',
         label: 'View on Google Play',
         labelNl: 'Bekijk op Google Play',
         href: 'https://play.google.com/store/apps/details?id=com.thomaspeire.notebookrunner',
@@ -372,9 +373,9 @@ const Projects = () => {
       </div>
       <ul className="project-grid">
         {projects.map(project => (
-          <li key={project.name}>
+          <li id={project.image} key={project.name}>
             <div className="project-art">
-              <img src={`/projects/${project.image}.webp`} alt="" width="900" height="600" />
+              <img loading="lazy" src={`/projects/${project.image}.webp`} alt="" width="900" height="600" />
             </div>
             <h3>
               <ProjectGallery project={project}>
@@ -389,19 +390,8 @@ const Projects = () => {
             <p>{project.description}</p>
             <div className="project-meta">
               <span className="mono">{project.stack}</span>
-              {project.links?.map(({ href, label, labelNl, icon }) => icon && (
-                <a
-                  key={href}
-                  className="project-shortcut"
-                  href={href}
-                  title={t(label, labelNl)}
-                  data-umami-event={label}
-                  data-umami-event-project={project.name}
-                >
-                  <img src={icon} width="20" height="20" alt={t(label, labelNl)} />
-                </a>
-              ))}
             </div>
+            <ProjectLinks project={project} compact />
           </li>
         ))}
       </ul>

@@ -1,7 +1,18 @@
-import { createRoot } from 'react-dom/client'
-import App from './App.tsx'
-import { startAnalytics } from './lib/analytics'
-import './index.css'
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import App from './App';
+import { startAnalytics } from './lib/analytics';
+import { portfolioLanguage } from './lib/language';
+import './index.css';
 
-createRoot(document.getElementById("root")!).render(<App />);
+const root = document.getElementById('root')!;
+const path = window.location.pathname;
+const app = <App path={path} />;
+
+if (root.firstElementChild) {
+  hydrateRoot(root, app);
+} else {
+  // The dev server and survey use the client-only entry point.
+  document.documentElement.lang = portfolioLanguage(path) ?? document.documentElement.lang;
+  createRoot(root).render(app);
+}
 startAnalytics();

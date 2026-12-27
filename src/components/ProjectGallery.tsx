@@ -1,6 +1,7 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import { ArrowLeft, ArrowRight, ArrowUpRight, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { useState, type ReactElement } from 'react';
+import { useHydrated } from '@/hooks/use-hydrated';
 import { useTranslate } from '@/lib/language';
 
 // Keep the original names and labels stable for analytics in both languages.
@@ -23,12 +24,32 @@ export type Project = {
   stack: string;
   orientation?: 'portrait' | 'landscape';
   screenshots: Screenshot[];
-  links?: (GalleryLabel & { href: string; icon?: string })[];
+  links?: (GalleryLabel & { href: string; shortcut: string; icon?: string })[];
 };
+
+export function ProjectLinks({ project, compact = false }: { project: Project; compact?: boolean }) {
+  const t = useTranslate();
+
+  return (
+    <div className={compact ? 'project-shortcuts' : 'gallery-links'}>
+      {project.links?.map(({ label, labelNl, shortcut, href, icon }) => (
+        <a
+          key={href}
+          href={href}
+          data-umami-event={href.startsWith('https://github.com/') ? 'GitHub' : label}
+          data-umami-event-project={project.name}
+        >
+          {icon && <img src={icon} width="18" height="18" alt="" />}
+          {compact ? shortcut : t(label, labelNl)} <ArrowUpRight size={17} aria-hidden="true" />
+        </a>
+      ))}
+    </div>
+  );
+}
 
 function GalleryContent({ project }: { project: Project }) {
   const t = useTranslate();
-  const { name, detail, screenshots, links } = project;
+  const { name, detail, screenshots } = project;
   const [index, setIndex] = useState(0);
   const [zoomed, setZoomed] = useState(false);
   const { src, alt } = screenshots[index];
@@ -103,30 +124,18 @@ function GalleryContent({ project }: { project: Project }) {
           ))}
         </div>
       </div>
-      {links && (
-        <div className="gallery-links">
-          {links.map(({ label, labelNl, href, icon }) => (
-            <a
-              key={href}
-              href={href}
-              data-umami-event={href.startsWith('https://github.com/') ? 'GitHub' : label}
-              data-umami-event-project={name}
-            >
-              {icon && <img src={icon} width="18" height="18" alt="" />}
-              {t(label, labelNl)} <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
-          ))}
-        </div>
-      )}
+      {project.links && <ProjectLinks project={project} />}
     </Dialog.Content>
   );
 }
 
 export default function ProjectGallery({ project, children }: { project: Project; children: ReactElement }) {
+  const hydrated = useHydrated();
   return (
     <Dialog.Root>
       <Dialog.Trigger
         asChild
+        disabled={!hydrated}
         data-umami-event="Open project"
         data-umami-event-project={project.name}
         data-umami-event-screenshot={project.screenshots[0].label}

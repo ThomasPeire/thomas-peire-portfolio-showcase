@@ -17,7 +17,7 @@ const Contact = () => {
         </div>
       </div>
       <div className="colophon">
-        <span>© {new Date().getFullYear()} Thomas Peire</span>
+        <span suppressHydrationWarning>© {new Date().getFullYear()} Thomas Peire</span>
         <nav aria-label={t('Privacy policies', 'Privacyverklaringen')}>
           <a href="/privacy/" hrefLang="en">{t('Website privacy', 'Privacy website (EN)')}</a>
           <a href="/paws-and-pines/privacy/" hrefLang="en">{t('Paws & Pines privacy', 'Privacy Paws & Pines (EN)')}</a>

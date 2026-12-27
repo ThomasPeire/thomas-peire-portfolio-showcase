@@ -1,3 +1,5 @@
+import { portfolioLanguage } from './language';
+
 declare global {
   interface Window {
     umami?: { track: (event: string, data: Record<string, string>) => void };
@@ -6,7 +8,7 @@ declare global {
 
 export function startAnalytics() {
   // Keep the survey, privacy pages, local builds and error pages out of analytics.
-  if (location.origin !== 'https://www.thomaspeire.be' || location.pathname !== '/') return;
+  if (location.origin !== 'https://www.thomaspeire.be' || !portfolioLanguage(location.pathname)) return;
   if (navigator.doNotTrack === '1' || ('globalPrivacyControl' in navigator && navigator.globalPrivacyControl)) return;
 
   const script = document.createElement('script');

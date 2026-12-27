@@ -1,17 +1,14 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { portfolioLanguage } from './lib/language';
 import GemeenteInfo from './pages/GemeenteInfo';
 import Index from './pages/Index';
 import NotFound from './pages/NotFound';
 
-const App = () => (
-  <BrowserRouter>
-    <Routes>
-      <Route path="/" element={<Index />} />
-      <Route path="/gemeente-info-vragenlijst" element={<GemeenteInfo />} />
-      <Route path="/gemeente-info-vragenlijst.html" element={<GemeenteInfo />} />
-      <Route path="*" element={<NotFound />} />
-    </Routes>
-  </BrowserRouter>
-);
-
-export default App;
+// Each route is a separate document on GitHub Pages.
+export default function App({ path }: { path: string }) {
+  const language = portfolioLanguage(path);
+  if (language) return <Index language={language} />;
+  if (path === '/gemeente-info-vragenlijst' || path === '/gemeente-info-vragenlijst.html') {
+    return <GemeenteInfo />;
+  }
+  return <NotFound />;
+}

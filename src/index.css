@@ -166,12 +166,14 @@
   color: var(--body);
 }
 
-.language-switch button {
+.language-switch a {
+  display: grid;
+  place-items: center;
   min-width: 36px;
   height: 44px;
 }
 
-.language-switch [aria-pressed="true"] {
+.language-switch [aria-current="page"] {
   color: var(--ink);
   text-decoration: underline var(--brand) 2px;
   text-underline-offset: 0.35em;
@@ -183,6 +185,17 @@
   height: 44px;
   width: 44px;
   margin-right: -11px;
+}
+
+/* The static page is readable before JavaScript enables the controls. */
+.theme-toggle:disabled,
+.project-grid button:disabled .screenshot-count,
+.lab-preview:disabled span {
+  visibility: hidden;
+}
+
+.portfolio button:disabled {
+  cursor: default;
 }
 
 /* Introduction */
@@ -375,27 +388,37 @@
   text-rendering: geometricPrecision;
 }
 
-/* Keep the store link above the gallery button's expanded hit area. */
-.project-shortcut {
+/* Keep external links above the gallery button's expanded hit area. */
+.project-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  min-height: 44px;
+  margin-top: 0.4rem;
+}
+
+.project-shortcuts a {
   position: relative;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  margin: -13px -12px -13px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 44px;
+  color: var(--hover);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.project-shortcuts a:hover {
+  text-decoration: underline;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .project-art img, .project-shortcut img, .portfolio a svg {
+  .project-art img, .portfolio a svg {
     transition: transform 280ms ease;
   }
 
   .project-grid li:has(button:hover) .project-art img {
     transform: scale(1.035);
-  }
-
-  .project-shortcut:hover img {
-    transform: scale(1.12);
   }
 
   .experiments a:hover svg, .contact-links a:hover svg, .github-link:hover svg {
@@ -671,6 +694,10 @@
   .project-grid {
     margin-top: 1.5rem;
     gap: 2.65rem;
+  }
+
+  .project-shortcuts:empty {
+    display: none;
   }
 
   .project-grid h3 {

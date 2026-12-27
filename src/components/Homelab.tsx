@@ -103,11 +103,11 @@ export default function Homelab() {
           type="button"
           className="lab-preview"
           aria-label={t(
-            `View ${homelab.screenshots.length} homelab screenshots`,
+            `View ${homelab.screenshots.length} screenshots of the homelab`,
             `Bekijk de ${homelab.screenshots.length} screenshots van het homelab`,
           )}
         >
-          <img src={overview.src} alt={overview.alt} width="1420" height="780" />
+          <img loading="lazy" src={overview.src} alt={overview.alt} width="1420" height="780" />
           <span><Images size={17} aria-hidden="true" /> {homelab.screenshots.length} screenshots</span>
         </button>
       </ProjectGallery>

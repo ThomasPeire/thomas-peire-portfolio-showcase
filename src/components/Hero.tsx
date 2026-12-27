@@ -12,14 +12,17 @@ const belgianTime = new Intl.DateTimeFormat('en-GB', {
 });
 
 function LocalTime() {
-  const [time, setTime] = useState(() => belgianTime.format(new Date()));
+  const [time, setTime] = useState('');
 
   useEffect(() => {
-    const timer = window.setInterval(() => setTime(belgianTime.format(new Date())), 10000);
+    const update = () => setTime(belgianTime.format(new Date()));
+    update();
+    const timer = window.setInterval(update, 10000);
     return () => window.clearInterval(timer);
   }, []);
 
-  return <span>{time}</span>;
+  if (!time) return null;
+  return <><span className="slash">/</span><span>{time}</span></>;
 }
 
 const Hero = () => {
@@ -30,10 +33,10 @@ const Hero = () => {
       <div className="intro-copy">
         <div className="location mono">
           <Globe2 aria-hidden="true" size={18} />
-          {t('Belgium', 'België')} <span className="slash">/</span> <LocalTime />
+          {t('Belgium', 'België')} <LocalTime />
         </div>
         <h1 id="intro-title">
-          {t('Hey, I’m', 'Hey, ik ben')}<br />
+          {t('Hey, I’m', 'Hey, ik ben')}{' '}<br />
           Thomas <span className="surname">Peire<span className="period">.</span>
             <svg aria-hidden="true" viewBox="0 0 240 23" preserveAspectRatio="none">
               <path fill="currentColor" d="M3 16C51 4 142-5 230 6q14 4 2 6C156 7 71 11 7 22Q-3 23 3 16Z" />
