@@ -37,7 +37,7 @@
 
     --radius: 0.75rem;
 
-    --color-pop: 12 76% 56%;
+    --brand: #119d91;
 
     --font-sans: 'DM Sans Variable', system-ui, -apple-system, sans-serif;
 
@@ -68,7 +68,7 @@
   }
 
   ::selection {
-    background: hsl(var(--color-pop) / 0.15);
+    background: color-mix(in srgb, var(--brand) 20%, transparent);
   }
 }
 
@@ -83,8 +83,7 @@
   --paper: #faf9f4;
   --body: #50504d;
   --line: #d7d6cf;
-  --orange: #ff542c;
-  --hover: #b93811;
+  --hover: #086c63;
   color: var(--ink);
   background: var(--paper);
   letter-spacing: -0.02em;
@@ -96,7 +95,7 @@
   --paper: #1c1c19;
   --body: #c1c1b9;
   --line: #45453f;
-  --hover: #ff8263;
+  --hover: #4ddac5;
   color-scheme: dark;
 }
 
@@ -186,7 +185,7 @@
 }
 
 .location svg, .period, .surname svg {
-  color: var(--orange);
+  color: var(--brand);
 }
 
 .slash {
@@ -242,7 +241,7 @@
 }
 
 .portfolio .project-button:hover {
-  background: var(--orange);
+  background: var(--brand);
   color: #141412;
 }
 

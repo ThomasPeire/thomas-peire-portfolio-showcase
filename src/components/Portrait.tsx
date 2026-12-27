@@ -31,7 +31,7 @@ const Portrait = () => (
         <path d="M70 0H510V270a220 220 0 0 1-440 0Z" />
       </clipPath>
       <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
-        <circle cx="2" cy="2" r="1" fill="#471809" />
+        <circle cx="2" cy="2" r="1" fill="#063c39" />
       </pattern>
       <linearGradient id="fade" x2="0.35" y2="0.95">
         <stop offset="0.28" stopColor="white" stopOpacity="0" />
@@ -42,7 +42,7 @@ const Portrait = () => (
       </mask>
     </defs>
 
-    <circle cx="290" cy="270" r="220" fill="var(--orange)" />
+    <circle cx="290" cy="270" r="220" fill="var(--brand)" />
     <circle cx="290" cy="270" r="220" fill="url(#dots)" mask="url(#shading)" />
     <g clipPath="url(#bust)">
       <image
