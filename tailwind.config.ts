@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import animate from "tailwindcss-animate";
 
 export default {
 	darkMode: ["class"],
@@ -64,8 +65,7 @@ export default {
 				}
 			},
 			fontFamily: {
-				display: ['Instrument Serif', 'Georgia', 'serif'],
-				sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+				sans: ['DM Sans Variable', 'system-ui', '-apple-system', 'sans-serif'],
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
@@ -88,5 +88,5 @@ export default {
 			}
 		}
 	},
-	plugins: [require("tailwindcss-animate")],
+	plugins: [animate],
 } satisfies Config;
