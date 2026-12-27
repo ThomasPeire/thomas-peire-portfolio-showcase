@@ -1,10 +1,10 @@
 // The outline follows the photo in its original 1024 × 1536 coordinate system.
-const Portrait = () => (
+const Portrait = ({ label }: { label: string }) => (
   <svg
     className="portrait"
     viewBox="0 0 560 500"
     role="img"
-    aria-label="Thomas Peire, smiling"
+    aria-label={label}
   >
     <defs>
       <clipPath id="silhouette">

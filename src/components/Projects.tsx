@@ -1,182 +1,318 @@
+import { useTranslate, type Translate } from '@/lib/language';
 import { ArrowUpRight, Images } from 'lucide-react';
 import ProjectGallery, { type Project } from './ProjectGallery';
 
-const projects: (Project & { image: string })[] = [
+const getProjects = (t: Translate): (Project & { image: string })[] => [
   {
     name: 'peerctx',
     image: 'peerctx',
-    description: 'I built a Rust CLI so I can write a coding rule once and share it across Codex, Claude Code and Antigravity on different machines.',
-    detail: 'I keep my instructions and skills in a private Git repo. The CLI picks the rules for each machine and project, then writes the files each agent reads.',
+    description: t(
+      'One command syncs instructions and skills for Codex, Claude Code and Antigravity from a single Git repo. The rules can vary by project and machine.',
+      'Met één commando krijgen Codex, Claude Code en Antigravity hun instructies en skills uit dezelfde Git-repo. De regels kunnen per project en machine verschillen.',
+    ),
+    detail: t(
+      'The Rust CLI combines general preferences with rules for the current machine, folder and project. It writes the result to the files each agent reads, such as AGENTS.md and CLAUDE.md.',
+      'De CLI in Rust combineert algemene voorkeuren met regels per machine, map en project. Elke agent krijgt die instructies in het juiste bestand, zoals AGENTS.md of CLAUDE.md.',
+    ),
     stack: 'Rust / Git / CLI',
     screenshots: [
       {
         src: '/screenshots/peerctx-terminal.webp',
         label: 'Sync instructions',
-        alt: 'Terminal output showing three instruction files changing from update to up to date.',
-        caption: 'I changed one rule in a demo repo. The status check flagged three files, and one sync updated all three.',
+        labelNl: 'Instructies synchroniseren',
+        alt: t(
+          'Terminal output showing three instruction files changing from update to up to date.',
+          'In de terminal verandert de status van drie instructiebestanden van ‘update’ naar ‘up to date’.',
+        ),
+        caption: t(
+          'One rule changed in the demo repo. Running peerctx sync updates all three files that use it.',
+          'Na één wijziging in de testrepo werkt het commando peerctx sync drie instructiebestanden tegelijk bij.',
+        ),
       },
       {
         src: '/screenshots/peerctx-scope.webp',
         label: 'Folder rules',
-        alt: 'The peerctx where command lists the rules for the homelab folder above two global files.',
-        caption: 'Inside the homelab folder, the agent picks up an extra rule to use demo data in public examples.',
+        labelNl: 'Regels per map',
+        alt: t(
+          'The peerctx where command lists the rules for the homelab folder above two global files.',
+          'Het commando peerctx where toont de regels voor de homelabmap boven twee globale bestanden.',
+        ),
+        caption: t(
+          'A rule specific to the homelab folder tells the agent to use demo data in public examples.',
+          'Een extra regel in de homelabmap schrijft voor dat de agent in publieke voorbeelden demodata gebruikt.',
+        ),
       },
       {
         src: '/screenshots/peerctx-style.webp',
         label: 'C# formatting',
-        alt: 'Two peerctx commands generate indentation and brace settings in an .editorconfig file.',
-        caption: 'I picked four spaces and opening braces on a new line. The generated .editorconfig gives my C# editor the same rules.',
+        labelNl: 'Opmaak van C#',
+        alt: t(
+          'Two peerctx commands generate indentation and brace settings in an .editorconfig file.',
+          'Twee peerctx-commando’s leggen in .editorconfig vast hoe de editor code inspringt en accolades plaatst.',
+        ),
+        caption: t(
+          'The generated .editorconfig tells the C# editor to indent with four spaces and put opening braces on a new line.',
+          'Met deze .editorconfig springt de C#-editor in met vier spaties en zet hij openingsaccolades op een nieuwe regel.',
+        ),
       },
       {
         src: '/screenshots/peerctx-docs.webp',
         label: 'Documentation',
-        alt: 'The peerctx documentation shows a stack of rules from global to team level.',
-        caption: 'I can keep general preferences on every machine and limit project rules to the repo where they apply.',
+        labelNl: 'Documentatie',
+        alt: t(
+          'The peerctx documentation shows a stack of rules from global to team level.',
+          'De documentatie van peerctx toont hoe de regels van het globale niveau tot op teamniveau samenkomen.',
+        ),
+        caption: t(
+          'General preferences apply on every machine. A team can add its own conventions for a specific repository.',
+          'Algemene voorkeuren gelden op elke machine. Een team kan daar voor één repo eigen afspraken aan toevoegen.',
+        ),
       },
     ],
     links: [
-      { label: 'Read the docs', href: 'https://peerctx.thomaspeire.be/' },
-      { label: 'View on GitHub', href: 'https://github.com/ThomasPeire/peerctx' },
+      { label: 'Read the docs', labelNl: 'Lees de documentatie', href: 'https://peerctx.thomaspeire.be/' },
+      { label: 'View on GitHub', labelNl: 'Bekijk op GitHub', href: 'https://github.com/ThomasPeire/peerctx' },
     ],
   },
   {
     name: 'Peerlab',
     image: 'peerlab',
-    description: 'When a server starts running hot, I want to know what changed. Peerlab brings Proxmox hosts, Kubernetes workloads and incidents into one dashboard.',
-    detail: 'I use SignalR to stream readings from a .NET service to React. I can replay failures offline to test how the dashboard handles gaps and recovery.',
+    description: t(
+      'Peerlab monitors Proxmox and Kubernetes. When a host runs hot, the dashboard shows which virtual machines and containers use the most CPU.',
+      'Peerlab bewaakt Proxmox en Kubernetes. Als een host te warm wordt, toont het dashboard welke virtuele machines en containers de CPU het zwaarst belasten.',
+    ),
+    detail: t(
+      'A .NET service streams readings to the React dashboard over SignalR. Offline simulations replay outages to test how the dashboard handles missing data and recovery.',
+      'Een .NET-service stuurt via SignalR live meetwaarden naar het React-dashboard. Een offline simulatie laat zien hoe het dashboard reageert als de metingen wegvallen en weer binnenkomen.',
+    ),
     stack: '.NET / React / SignalR',
     screenshots: [
       {
         src: '/screenshots/peerlab-dashboard.webp',
         label: 'Dashboard',
-        alt: 'Peerlab overview with an address conflict, four simulated hosts and a CPU graph.',
-        caption: 'In this simulation, two devices claim the same address. Peerlab groups the evidence and opens a ticket for review.',
+        labelNl: 'Dashboard',
+        alt: t(
+          'Peerlab overview with an address conflict, four simulated hosts and a CPU graph.',
+          'Peerlab toont een IP-conflict, vier gesimuleerde hosts en een grafiek van het CPU-gebruik.',
+        ),
+        caption: t(
+          'In this simulation, a camera and a doorbell claim the same IP address. Peerlab opens a ticket for the conflict.',
+          'In deze simulatie gebruiken een camera en een deurbel hetzelfde IP-adres. Peerlab maakt een ticket aan voor het conflict.',
+        ),
       },
       {
         src: '/screenshots/peerlab-tickets.webp',
         label: 'Incident tickets',
-        alt: 'Five tickets with owners, priorities and statuses, including an open IP conflict.',
-        caption: 'The address conflict is still open. I can see who’s investigating it and which incidents have already cleared.',
+        labelNl: 'Incidenten',
+        alt: t(
+          'Five tickets with owners, priorities and statuses, including an open IP conflict.',
+          'Vijf tickets met verantwoordelijke, prioriteit en status, waaronder een openstaand IP-conflict.',
+        ),
+        caption: t(
+          'The IP conflict is still open, the CPU spike is under investigation and the DNS issue is resolved.',
+          'Het IP-conflict staat nog open, het onderzoek naar de CPU-piek loopt en de DNS-storing is opgelost.',
+        ),
       },
       {
         src: '/screenshots/peerlab-temperature.webp',
         label: 'Host temperature',
-        alt: 'Host temperature chart showing a jump past 80 °C and a list of guests.',
-        caption: 'In the demo, a host crosses the temperature threshold. Its CPU history and guest list help narrow down where to look first.',
+        labelNl: 'Temperatuur per host',
+        alt: t(
+          'Host temperature chart showing a jump past 80 °C and a list of guests.',
+          'De temperatuur van een host stijgt tot boven 80 °C. Onder de grafiek staan de actieve virtuele machines en containers.',
+        ),
+        caption: t(
+          'The host reaches 87 °C at 90% CPU usage. The table below breaks down CPU usage by virtual machine and container.',
+          'De host bereikt 87 °C bij een CPU-belasting van 90%. De tabel onder de grafiek toont het CPU-gebruik per virtuele machine en container.',
+        ),
       },
       {
         src: '/screenshots/peerlab-storage.webp',
         label: 'Storage history',
-        alt: 'A sawtooth chart of disk usage rising from about 69% to 73% over 30 days.',
-        caption: 'The daily dips look reassuring in isolation. Zoom out to a month and it’s clear the disk is filling up.',
+        labelNl: 'Schijfgebruik',
+        alt: t(
+          'A 30-day disk usage chart with a repeating sawtooth pattern.',
+          'Een grafiek van het schijfgebruik over 30 dagen met een herkenbaar zaagtandpatroon.',
+        ),
+        caption: t(
+          'Some space frees up each day, yet disk usage climbs from 69% to 73% over the month.',
+          'Elke dag komt er wat ruimte vrij. Toch stijgt het schijfgebruik in een maand van 69% naar 73%.',
+        ),
       },
       {
         src: '/screenshots/peerlab-backups.webp',
         label: 'Backup checks',
-        alt: 'Backup history for virtual machines and containers, including retention and restore tests.',
-        caption: 'Two guests have too few backups. The restore column also tells me which backups I’ve successfully tested.',
+        labelNl: 'Back-ups controleren',
+        alt: t(
+          'Backup history for virtual machines and containers, including retention and restore tests.',
+          'Overzicht van back-ups van virtuele machines en containers, met bewaartermijnen en hersteltests.',
+        ),
+        caption: t(
+          'Two guests fall short of the seven required backups. One has three and the other has none. A separate column shows the last successful restore test.',
+          'Voor twee machines ontbreken back-ups. De ene heeft er drie van de vereiste zeven, de andere geen. Een aparte kolom toont de laatste geslaagde hersteltest.',
+        ),
       },
     ],
   },
   {
     name: 'Thuis',
     image: 'thuis',
-    description: 'I built a dashboard for Home Assistant around a 3D model of my house. Pick a room to dim the lights, adjust the heating or see what’s playing.',
-    detail: 'I built a WebGL renderer for my house. The sun moves with the time of day, and the weather changes how the roof and garden look. The readings here are simulated.',
+    description: t(
+      'Thuis turns a 3D model of a house into a Home Assistant dashboard. Selecting a room brings up its lighting, heating and music controls.',
+      'Thuis koppelt een 3D-model van de woning aan Home Assistant. Een tik op een kamer opent de bediening voor verlichting, verwarming en muziek.',
+    ),
+    detail: t(
+      'The WebGL renderer adjusts light and shadows to the time of day. The roof and garden change with the weather. The readings in this demo are simulated.',
+      'De WebGL-renderer stemt licht en schaduw af op het tijdstip. Het dak en de tuin veranderen mee met het weer. De meetwaarden in deze demo zijn gesimuleerd.',
+    ),
     stack: 'React / WebGL 2 / Home Assistant',
     screenshots: [
       {
         src: '/screenshots/thuis-winter.webp',
         label: '3D winter render',
-        alt: 'A 3D view of a brick house at dusk with snow on the roof and warm light in the windows.',
-        caption: 'I can simulate a snow shower to check how the light catches the roof tiles and solar panels at dusk.',
+        labelNl: '3D-model in de winter',
+        alt: t(
+          'A 3D view of a brick house at dusk with snow on the roof and warm light in the windows.',
+          'Een bakstenen huis in de schemering, met sneeuw op het dak en warm licht achter de ramen.',
+        ),
+        caption: t(
+          'A simulated snow shower dusts the roof tiles and solar panels as daylight fades.',
+          'In de avondschemering laat een gesimuleerde sneeuwbui een dun laagje sneeuw achter op de dakpannen en zonnepanelen.',
+        ),
       },
       {
         src: '/screenshots/thuis-daylight.webp',
         label: '3D dashboard',
-        alt: 'The same house in daylight, with floor controls on the left and Home Assistant shortcuts on the right.',
-        caption: 'In the dashboard I can rotate the house, zoom in and pick a floor to see the controls for its rooms.',
+        labelNl: '3D-dashboard',
+        alt: t(
+          'The same house in daylight, with floor controls on the left and Home Assistant shortcuts on the right.',
+          'Hetzelfde huis bij daglicht, met de verdiepingen links en snelkoppelingen naar Home Assistant rechts.',
+        ),
+        caption: t(
+          'Rotate the house or zoom in for a closer look. Selecting a floor opens the controls for the rooms on that level.',
+          'Draai de woning of zoom in voor meer detail. Kies een verdieping om de bediening per kamer te openen.',
+        ),
       },
       {
         src: '/screenshots/thuis-heating-zones.webp',
         label: 'Heating zones',
-        alt: 'Six heating zones with current and target temperatures and a temporary setting for the living area.',
-        caption: 'The kitchen, dining room and living room share one heating zone. Here I’ve picked 21.5 °C for the next 90 minutes.',
+        labelNl: 'Verwarmingszones',
+        alt: t(
+          'Six heating zones with current and target temperatures and a temporary setting for the living area.',
+          'Zes verwarmingszones met de huidige en gewenste temperatuur en een tijdelijke instelling voor de leefruimte.',
+        ),
+        caption: t(
+          'The kitchen, dining room and living room share one heating zone. The temporary setting raises the target to 21.5 °C for 90 minutes.',
+          'De keuken, eetkamer en woonkamer vormen één verwarmingszone. De thermostaat staat voor de komende 90 minuten op 21,5 °C.',
+        ),
       },
       {
         src: '/screenshots/thuis-room-lights.webp',
         label: 'Room lighting',
-        alt: 'Five rooms with lights on, plus dimmers and individual bulb switches for the living room.',
-        caption: 'I can filter the list to rooms where lights are on, dim a whole floor or switch off one lamp by the sofa.',
+        labelNl: 'Verlichting per kamer',
+        alt: t(
+          'Five rooms with lights on, plus dimmers and individual bulb switches for the living room.',
+          'In vijf kamers brandt licht. Voor de woonkamer zie je dimmers en schakelaars per lamp.',
+        ),
+        caption: t(
+          'The filter shows only rooms with lights on. The same panel can dim an entire floor or switch off one lamp by the sofa.',
+          'Het filter toont alleen kamers waar nog licht brandt. Via hetzelfde paneel dim je een hele verdieping of schakel je één lamp naast de zetel uit.',
+        ),
       },
       {
         src: '/screenshots/thuis-media.webp',
         label: 'Multiroom audio',
-        alt: 'A media player with a group volume slider and separate controls for two speakers.',
-        caption: 'The dining room speaker and a portable speaker are playing together. I can turn one down without changing the other.',
+        labelNl: 'Muziek in meerdere kamers',
+        alt: t(
+          'A media player with a group volume slider and separate controls for two speakers.',
+          'Een mediaspeler met een gezamenlijke volumeregelaar en aparte bediening voor twee luidsprekers.',
+        ),
+        caption: t(
+          'Both speakers play the same track at different volumes. The dining room speaker is at 32% and the portable speaker at 18%.',
+          'Beide luidsprekers spelen hetzelfde nummer. Het volume staat in de eetkamer op 32% en op de draagbare luidspreker op 18%.',
+        ),
       },
       {
         src: '/screenshots/thuis-energy.webp',
         label: 'Energy use',
-        alt: 'The last 15 minutes of power demand alongside seven days of energy use and estimated costs.',
-        caption: 'The solar panels are producing more than the house needs. The weekly view shows how much power went back to the grid.',
+        labelNl: 'Energieverbruik',
+        alt: t(
+          'The last 15 minutes of power demand alongside seven days of energy use and estimated costs.',
+          'Het vermogen van het laatste kwartier naast het energieverbruik en de geschatte kosten van de voorbije zeven dagen.',
+        ),
+        caption: t(
+          'The solar panels generate more power than the house needs. The weekly view shows how much energy went back to the grid.',
+          'De zonnepanelen leveren meer stroom dan de woning verbruikt. Het weekoverzicht toont hoeveel stroom er terug naar het net ging.',
+        ),
       },
     ],
   },
 ];
 
-const experiments = [
+const getExperiments = (t: Translate) => [
   {
     name: '.NET Aspire demo',
     href: 'https://github.com/ThomasPeire/aspire-demo/blob/main/AspireMigrationDemoGuide.md',
-    description: 'Moving a .NET app from Docker Compose to Aspire, one service at a time.',
+    description: t(
+      'A guide to moving a .NET app from Docker Compose to Aspire, one service at a time.',
+      'Een .NET-app verhuist stap voor stap van Docker Compose naar Aspire.',
+    ),
   },
   {
     name: 'Semantic Kernel lab',
     href: 'https://github.com/ThomasPeire/semantickernel_playground',
-    description: 'Connecting a chatbot to C# functions to find unpaid invoices and draft reminders.',
+    description: t(
+      'A chatbot that calls C# functions to find unpaid invoices and draft payment reminders.',
+      'Een chatbot die met C#-functies openstaande facturen opzoekt en herinneringen opstelt.',
+    ),
   },
 ];
 
-const Projects = () => (
-  <section id="projects" className="portfolio-section" aria-labelledby="projects-title">
-    <div className="section-heading">
-      <h2 id="projects-title">Selected projects</h2>
-      <a className="github-link" href="https://github.com/ThomasPeire?tab=repositories" data-umami-event="GitHub">
-        More on GitHub <ArrowUpRight size={18} aria-hidden="true" />
-      </a>
-    </div>
-    <ul className="project-grid">
-      {projects.map(project => (
-        <li key={project.name}>
-          <div className="project-art">
-            <img src={`/projects/${project.image}.webp`} alt="" width="900" height="600" />
-          </div>
-          <h3>
-            <ProjectGallery project={project}>
-              <button type="button">
-                {project.name}
-                <span><Images size={17} aria-hidden="true" /> {project.screenshots.length} screenshots</span>
-              </button>
-            </ProjectGallery>
-          </h3>
-          <p>{project.description}</p>
-          <span className="mono">{project.stack}</span>
-        </li>
-      ))}
-    </ul>
-    <ul className="experiments">
-      {experiments.map(({ name, href, description }) => (
-        <li key={name}>
-          <a href={href} data-umami-event="GitHub" data-umami-event-project={name}>
-            <strong>{name}</strong>
-            <span>{description}</span>
-            <ArrowUpRight size={19} aria-hidden="true" />
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
-);
+const Projects = () => {
+  const t = useTranslate();
+  const projects = getProjects(t);
+  const experiments = getExperiments(t);
+
+  return (
+    <section id="projects" className="portfolio-section" aria-labelledby="projects-title">
+      <div className="section-heading">
+        <h2 id="projects-title">{t('Selected projects', 'Uitgelichte projecten')}</h2>
+        <a className="github-link" href="https://github.com/ThomasPeire?tab=repositories" data-umami-event="GitHub">
+          {t('More on GitHub', 'Meer op GitHub')} <ArrowUpRight size={18} aria-hidden="true" />
+        </a>
+      </div>
+      <ul className="project-grid">
+        {projects.map(project => (
+          <li key={project.name}>
+            <div className="project-art">
+              <img src={`/projects/${project.image}.webp`} alt="" width="900" height="600" />
+            </div>
+            <h3>
+              <ProjectGallery project={project}>
+                <button type="button">
+                  {project.name}
+                  <span><Images size={17} aria-hidden="true" /> {project.screenshots.length} screenshots</span>
+                </button>
+              </ProjectGallery>
+            </h3>
+            <p>{project.description}</p>
+            <span className="mono">{project.stack}</span>
+          </li>
+        ))}
+      </ul>
+      <ul className="experiments">
+        {experiments.map(({ name, href, description }) => (
+          <li key={name}>
+            <a href={href} data-umami-event="GitHub" data-umami-event-project={name}>
+              <strong>{name}</strong>
+              <span>{description}</span>
+              <ArrowUpRight size={19} aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+};
 
 export default Projects;

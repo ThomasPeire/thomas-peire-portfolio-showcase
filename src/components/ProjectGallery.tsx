@@ -1,24 +1,32 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import { ArrowLeft, ArrowRight, ArrowUpRight, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { useState, type ReactElement } from 'react';
+import { useTranslate } from '@/lib/language';
 
-type Screenshot = {
-  src: string;
+// Keep the original names and labels stable for analytics in both languages.
+type GalleryLabel = {
   label: string;
+  labelNl: string;
+};
+
+type Screenshot = GalleryLabel & {
+  src: string;
   alt: string;
   caption: string;
 };
 
 export type Project = {
   name: string;
+  title?: string;
   description: string;
   detail: string;
   stack: string;
   screenshots: Screenshot[];
-  links?: { label: string; href: string }[];
+  links?: (GalleryLabel & { href: string })[];
 };
 
 function GalleryContent({ project }: { project: Project }) {
+  const t = useTranslate();
   const { name, detail, screenshots, links } = project;
   const [index, setIndex] = useState(0);
   const [zoomed, setZoomed] = useState(false);
@@ -45,15 +53,15 @@ function GalleryContent({ project }: { project: Project }) {
       }}
     >
       <div className="gallery-header">
-        <Dialog.Title>{name}</Dialog.Title>
-        <Dialog.Close aria-label="Close gallery"><X size={22} /></Dialog.Close>
+        <Dialog.Title>{project.title ?? name}</Dialog.Title>
+        <Dialog.Close aria-label={t('Close gallery', 'Galerij sluiten')}><X size={22} /></Dialog.Close>
       </div>
       <Dialog.Description>{detail}</Dialog.Description>
       <div className="gallery-frame" data-zoomed={zoomed}>
         <button
           type="button"
           className="gallery-image"
-          aria-label={zoomed ? 'Zoom out' : 'Zoom in'}
+          aria-label={zoomed ? t('Zoom out', 'Uitzoomen') : t('Zoom in', 'Inzoomen')}
           onClick={() => setZoomed(!zoomed)}
         >
           <img key={src} src={src} alt={alt} />
@@ -61,8 +69,8 @@ function GalleryContent({ project }: { project: Project }) {
         </button>
       </div>
       {count > 1 && (
-        <div className="gallery-steps" role="group" aria-label="Choose a screenshot">
-          <button type="button" aria-label="Previous screenshot" onClick={() => show(index - 1)}>
+        <div className="gallery-steps" role="group" aria-label={t('Choose a screenshot', 'Kies een screenshot')}>
+          <button type="button" aria-label={t('Previous screenshot', 'Vorig screenshot')} onClick={() => show(index - 1)}>
             <ArrowLeft size={18} />
           </button>
           {screenshots.map((shot, position) => (
@@ -71,14 +79,14 @@ function GalleryContent({ project }: { project: Project }) {
               type="button"
               className="gallery-thumb"
               aria-pressed={index === position}
-              aria-label={shot.label}
-              title={shot.label}
+              aria-label={t(shot.label, shot.labelNl)}
+              title={t(shot.label, shot.labelNl)}
               onClick={() => show(position)}
             >
               <img src={shot.src} alt="" />
             </button>
           ))}
-          <button type="button" aria-label="Next screenshot" onClick={() => show(index + 1)}>
+          <button type="button" aria-label={t('Next screenshot', 'Volgend screenshot')} onClick={() => show(index + 1)}>
             <ArrowRight size={18} />
           </button>
         </div>
@@ -95,14 +103,14 @@ function GalleryContent({ project }: { project: Project }) {
       </div>
       {links && (
         <div className="gallery-links">
-          {links.map(({ label, href }) => (
+          {links.map(({ label, labelNl, href }) => (
             <a
               key={href}
               href={href}
               data-umami-event={href.startsWith('https://github.com/') ? 'GitHub' : label}
               data-umami-event-project={name}
             >
-              {label} <ArrowUpRight size={17} aria-hidden="true" />
+              {t(label, labelNl)} <ArrowUpRight size={17} aria-hidden="true" />
             </a>
           ))}
         </div>

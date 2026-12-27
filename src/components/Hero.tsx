@@ -1,3 +1,4 @@
+import { useTranslate } from '@/lib/language';
 import { ArrowDown, Globe2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import Portrait from './Portrait';
@@ -21,34 +22,38 @@ function LocalTime() {
   return <span>{time}</span>;
 }
 
-const Hero = () => (
-  <section className="intro" aria-labelledby="intro-title">
-    <div className="intro-copy">
-      <div className="location mono">
-        <Globe2 aria-hidden="true" size={18} />
-        Belgium <span className="slash">/</span> <LocalTime />
+const Hero = () => {
+  const t = useTranslate();
+
+  return (
+    <section className="intro" aria-labelledby="intro-title">
+      <div className="intro-copy">
+        <div className="location mono">
+          <Globe2 aria-hidden="true" size={18} />
+          {t('Belgium', 'België')} <span className="slash">/</span> <LocalTime />
+        </div>
+        <h1 id="intro-title">
+          {t('Hey, I’m', 'Hey, ik ben')}<br />
+          Thomas <span className="surname">Peire<span className="period">.</span>
+            <svg aria-hidden="true" viewBox="0 0 240 23" preserveAspectRatio="none">
+              <path fill="currentColor" d="M3 16C51 4 142-5 230 6q14 4 2 6C156 7 71 11 7 22Q-3 23 3 16Z" />
+            </svg>
+          </span>
+        </h1>
+        <p className="intro-text">{t(
+          'Full-stack developer, DevOps engineer and team lead. I build .NET apps and the infrastructure they run on.',
+          'Fullstackontwikkelaar, DevOps-engineer en teamlead. Ik bouw .NET-apps en de infrastructuur erachter.',
+        )}</p>
+        <div className="intro-links">
+          <a className="project-button" href="#projects">
+            {t('View projects', 'Bekijk projecten')} <ArrowDown size={18} aria-hidden="true" />
+          </a>
+          <SocialLinks />
+        </div>
       </div>
-      <h1 id="intro-title">
-        Hey, I’m<br />
-        Thomas <span className="surname">Peire<span className="period">.</span>
-          <svg aria-hidden="true" viewBox="0 0 240 23" preserveAspectRatio="none">
-            <path fill="currentColor" d="M3 16C51 4 142-5 230 6q14 4 2 6C156 7 71 11 7 22Q-3 23 3 16Z" />
-          </svg>
-        </span>
-      </h1>
-      <p className="intro-text">
-        Full-stack developer, DevOps engineer and team lead.
-        I build .NET apps and the infrastructure they run on.
-      </p>
-      <div className="intro-links">
-        <a className="project-button" href="#projects">
-          View projects <ArrowDown size={18} aria-hidden="true" />
-        </a>
-        <SocialLinks />
-      </div>
-    </div>
-    <Portrait />
-  </section>
-);
+      <Portrait label={t('Thomas Peire, smiling', 'Een lachende Thomas Peire')} />
+    </section>
+  );
+};
 
 export default Hero;
