@@ -19,6 +19,7 @@ type Screenshot = GalleryLabel & {
 export type Project = {
   name: string;
   title?: string;
+  caseStudy?: string;
   description: string;
   detail: string;
   stack: string;
@@ -27,11 +28,27 @@ export type Project = {
   links?: (GalleryLabel & { href: string; shortcut: string; icon?: string })[];
 };
 
+export function CaseStudyLink({ project }: { project: Project }) {
+  const t = useTranslate();
+  if (!project.caseStudy) return null;
+  return (
+    <a
+      className="case-link"
+      href={project.caseStudy}
+      data-umami-event="Read case study"
+      data-umami-event-project={project.name}
+    >
+      {t('Case study', 'Casestudy')} <ArrowRight size={17} aria-hidden="true" />
+    </a>
+  );
+}
+
 export function ProjectLinks({ project, compact = false }: { project: Project; compact?: boolean }) {
   const t = useTranslate();
 
   return (
     <div className={compact ? 'project-shortcuts' : 'gallery-links'}>
+      {!compact && <CaseStudyLink project={project} />}
       {project.links?.map(({ label, labelNl, shortcut, href, icon }) => (
         <a
           key={href}

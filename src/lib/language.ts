@@ -4,9 +4,22 @@ export const portfolioPaths = { en: '/', nl: '/nl/' } as const;
 export type Language = keyof typeof portfolioPaths;
 export type Translate = (english: string, dutch: string) => string;
 
-export function portfolioLanguage(path: string): Language | undefined {
-  if (path === portfolioPaths.en || path === '/index.html') return 'en';
-  if (path === portfolioPaths.nl || path === '/nl' || path === '/nl/index.html') return 'nl';
+export const pagePaths = {
+  home: portfolioPaths,
+  peerctx: { en: '/projects/peerctx/', nl: '/nl/projecten/peerctx/' },
+} as const;
+export type Page = keyof typeof pagePaths;
+export const pages = Object.keys(pagePaths) as Page[];
+export const languages = Object.keys(portfolioPaths) as Language[];
+
+export function portfolioRoute(path: string) {
+  const clean = path.replace(/\/index\.html$/, '/');
+  const normalized = clean.endsWith('/') ? clean : clean + '/';
+  for (const page of pages) {
+    for (const language of languages) {
+      if (pagePaths[page][language] === normalized) return { page, language };
+    }
+  }
 }
 
 export const LanguageContext = createContext<Language>('en');

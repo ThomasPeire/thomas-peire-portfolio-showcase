@@ -9,6 +9,11 @@ const pages = [
   { path: '/nl/', lang: 'nl', heading: 'Uitgelichte projecten', role: '.NET-ontwikkelaar', locale: 'nl_BE' },
 ];
 
+const caseStudies = [
+  { path: '/projects/peerctx/', home: '/', lang: 'en', image: '/peerctx.png' },
+  { path: '/nl/projecten/peerctx/', home: '/nl/', lang: 'nl', image: '/peerctx-nl.png' },
+];
+
 for (const { path, lang, heading, role, locale } of pages) {
   const html = read(path + 'index.html');
   const url = origin + path;
@@ -51,6 +56,43 @@ for (const { path, lang, heading, role, locale } of pages) {
   });
 }
 
+for (const { path, home, lang, image } of caseStudies) {
+  const html = read(path + 'index.html');
+  const url = origin + path;
+
+  test(path + ' is linked in the right language and readable without scripts', () => {
+    assert.ok(read(home + 'index.html').includes(`href="${path}"`));
+    assert.ok(html.includes(`href="${home}#peerctx"`));
+    assert.ok(html.includes(`<html lang="${lang}">`));
+    const article = html.match(/<article\b.*?<\/article>/s)[0];
+    assert.equal(article.match(/<h1\b/g)?.length, 1);
+    for (const phrase of ['Thomas Peire', 'peerctx sync', '~/.codex/AGENTS.md',
+      '~/.claude/CLAUDE.md', '~/.gemini/AGENTS.md', 'conflict', 'private']) {
+      assert.ok(article.includes(phrase), phrase);
+    }
+    assert.ok(read('/sitemap.xml').includes(`<loc>${url}</loc>`));
+  });
+
+  test(path + ' declares a localized article with its own image and author', () => {
+    const data = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+    assert.equal(data['@type'], 'TechArticle');
+    assert.equal(data.url, url);
+    assert.equal(data.inLanguage, lang);
+    assert.equal(data.author['@id'], origin + '/#thomas-peire');
+    assert.equal(data.about.codeRepository, 'https://github.com/ThomasPeire/peerctx');
+    assert.ok(html.includes(`rel="canonical" href="${url}"`));
+    assert.ok(html.includes(`property="og:url" content="${url}"`));
+    assert.ok(html.includes(`property="og:image" content="${origin + image}"`));
+    assert.equal(data.image, origin + image);
+    assert.ok(existsSync('dist' + image));
+    assert.doesNotMatch(html, /noindex|nosnippet/i);
+    for (const alternate of [...caseStudies, { lang: 'x-default', path: caseStudies[0].path }]) {
+      const expected = `rel="alternate" hreflang="${alternate.lang}" href="${origin + alternate.path}"`;
+      assert.ok(html.toLowerCase().includes(expected), expected);
+    }
+  });
+}
+
 test('robots and sitemap point to real canonical documents', () => {
   const robots = read('/robots.txt');
   assert.match(robots, /^User-agent: \*\s+Allow: \/$/m);
@@ -74,7 +116,8 @@ test('the 404 page stands alone and points to both languages', () => {
 });
 
 test('all public documents use the same monogram and icon fallbacks', () => {
-  for (const path of ['/index.html', '/nl/index.html', '/404.html', '/gemeente-info-vragenlijst.html',
+  const documents = [...pages, ...caseStudies].map(({ path }) => path + 'index.html');
+  for (const path of [...documents, '/404.html', '/gemeente-info-vragenlijst.html',
     '/privacy/index.html', '/notebook-runner/privacy/index.html', '/paws-and-pines/privacy/index.html']) {
     const html = read(path);
     for (const icon of ['/favicon.svg', '/favicon.ico', '/apple-touch-icon.png']) {
