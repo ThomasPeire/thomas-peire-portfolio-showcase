@@ -39,7 +39,8 @@
 
     --brand: #119d91;
 
-    --font-sans: 'DM Sans Variable', system-ui, -apple-system, sans-serif;
+    /* Match the width of the headline while DM Sans loads. */
+    --font-sans: 'DM Sans Variable', Arial, Helvetica, sans-serif;
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
