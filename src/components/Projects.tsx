@@ -78,12 +78,12 @@ const getProjects = (t: Translate): (Project & { image: string })[] => [
     name: 'Peerlab',
     image: 'peerlab',
     description: t(
-      'Peerlab monitors Proxmox and Kubernetes. When a host runs hot, the dashboard shows which virtual machines and containers use the most CPU.',
-      'Peerlab bewaakt Proxmox en Kubernetes. Als een host te warm wordt, toont het dashboard welke virtuele machines en containers de CPU het zwaarst belasten.',
+      'Peerlab monitors Proxmox and Kubernetes. An offline simulator replays outages to test the dashboard from the first missed reading through recovery.',
+      'Peerlab bewaakt Proxmox en Kubernetes. Een offline simulator speelt storingen na om het dashboard te testen, van de eerste ontbrekende meting tot het herstel.',
     ),
     detail: t(
-      'A .NET service streams readings to the React dashboard over SignalR. Offline simulations replay outages to test how the dashboard handles missing data and recovery.',
-      'Een .NET-service stuurt via SignalR live meetwaarden naar het React-dashboard. Een offline simulatie laat zien hoe het dashboard reageert als de metingen wegvallen en weer binnenkomen.',
+      'A .NET service streams readings to the React dashboard over SignalR. When a host runs hot, the dashboard shows which virtual machines and containers use the most CPU.',
+      'Een .NET-service stuurt via SignalR live meetwaarden naar het React-dashboard. Als een host te warm wordt, zie je welke virtuele machines en containers de CPU het zwaarst belasten.',
     ),
     stack: '.NET / React / SignalR',
     screenshots: [
@@ -158,12 +158,12 @@ const getProjects = (t: Translate): (Project & { image: string })[] => [
     name: 'Thuis',
     image: 'thuis',
     description: t(
-      'Thuis turns a 3D model of a house into a Home Assistant dashboard. Selecting a room brings up its lighting, heating and music controls.',
-      'Thuis koppelt een 3D-model van de woning aan Home Assistant. Een tik op een kamer opent de bediening voor verlichting, verwarming en muziek.',
+      'Thuis turns a 3D house into a Home Assistant dashboard. Light and shadows shift throughout the day. When it snows, the roof and garden turn white.',
+      'Thuis is een 3D-dashboard voor Home Assistant. Licht en schaduw veranderen in de loop van de dag. Bij sneeuw kleuren het dak en de tuin wit.',
     ),
     detail: t(
-      'The WebGL renderer adjusts light and shadows to the time of day. The roof and garden change with the weather. The readings in this demo are simulated.',
-      'De WebGL-renderer stemt licht en schaduw af op het tijdstip. Het dak en de tuin veranderen mee met het weer. De meetwaarden in deze demo zijn gesimuleerd.',
+      'Tap a room in the 3D model to control its lights, heating and music. The readings in this demo are simulated.',
+      'Tik op een kamer in het 3D-model om de verlichting, verwarming en muziek te bedienen. De meetwaarden in deze demo zijn gesimuleerd.',
     ),
     stack: 'React / WebGL 2 / Home Assistant',
     screenshots: [

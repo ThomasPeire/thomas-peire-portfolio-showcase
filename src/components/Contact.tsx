@@ -10,7 +10,7 @@ const Contact = () => {
       <div className="contact-content">
         <h2>{t('Let’s talk', 'Zeg hallo')}<span className="period">.</span></h2>
         <div className="contact-links">
-          <a href="mailto:thomas.peire@outlook.com">
+          <a href="mailto:thomas.peire@outlook.com" onClick={() => window.umami?.track('Email click', {})}>
             thomas.peire@outlook.com <ArrowUpRight aria-hidden="true" />
           </a>
           <SocialLinks />

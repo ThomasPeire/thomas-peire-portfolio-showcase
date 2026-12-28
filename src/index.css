@@ -639,8 +639,8 @@
   }
 
   .intro {
-    padding: 1.8rem 0 2.5rem;
-    gap: 2.1rem;
+    padding: 1.8rem 0 2rem;
+    gap: 1.5rem;
   }
 
   .intro h1, .contact-content h2 {
@@ -665,7 +665,7 @@
   }
 
   .portrait {
-    width: min(100%, 24rem);
+    width: min(62%, 15rem);
     margin: 0 auto;
   }
 
@@ -854,6 +854,10 @@
   height: min(50dvh, 64vw);
   place-items: center;
   cursor: zoom-in;
+}
+
+.gallery-frame[data-zoomed="false"] .gallery-image {
+  touch-action: pan-y pinch-zoom;
 }
 
 .gallery-image img {

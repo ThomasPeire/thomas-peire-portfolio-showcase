@@ -8,8 +8,8 @@ const About = () => {
       <h2 id="about-title">{t('About me', 'Over mij')}</h2>
       <div>
         <p>{t(
-          'I’ve spent over a decade building software. Most days, that means C# and .NET on the backend, Angular and TypeScript in the browser, and Kubernetes underneath it all.',
-          'Ik bouw al meer dan tien jaar software. Meestal werk ik met C# en .NET op de server, Angular en TypeScript in de browser en Kubernetes om alles te laten draaien.',
+          'As a full-stack developer, I use C# and .NET on the server and Angular and TypeScript in the browser. My DevOps work focuses on deploying and running those apps on Kubernetes.',
+          'Als fullstackontwikkelaar werk ik met C# en .NET op de server en Angular en TypeScript in de browser. Als DevOps-engineer zorg ik dat die apps op Kubernetes draaien.',
         )}</p>
         <p>{t(
           'I like following a feature all the way into production. How do we deploy it? How will we know if it breaks? As a team lead, I work through those questions with other developers in design discussions and code reviews.',

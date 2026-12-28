@@ -1,6 +1,7 @@
 import { useHydrated } from '@/hooks/use-hydrated';
 import { Moon, Sun } from 'lucide-react';
 import { ThemeProvider, useTheme } from 'next-themes';
+import { useEffect, useState } from 'react';
 import About from '@/components/About';
 import Contact from '@/components/Contact';
 import Hero from '@/components/Hero';
@@ -31,6 +32,19 @@ function ThemeToggle() {
 
 function Header({ language }: { language: Language }) {
   const t = useTranslate();
+  const [anchor, setAnchor] = useState('');
+
+  useEffect(() => {
+    function syncAnchor() {
+      const { hash } = location;
+      const target = document.getElementById(hash.slice(1));
+      setAnchor(target?.matches('main section, .project-grid li, footer') ? hash : '');
+    }
+
+    syncAnchor();
+    window.addEventListener('hashchange', syncAnchor);
+    return () => window.removeEventListener('hashchange', syncAnchor);
+  }, []);
 
   return (
     <header className="site-header">
@@ -45,12 +59,12 @@ function Header({ language }: { language: Language }) {
       </nav>
       <div className="header-controls">
         <div className="language-switch" role="group" aria-label={t('Language', 'Taal')}>
-          <a href={portfolioPaths.en} lang="en" hrefLang="en" aria-label="EN, English"
+          <a href={portfolioPaths.en + anchor} lang="en" hrefLang="en" aria-label="EN, English"
             aria-current={language === 'en' ? 'page' : undefined}>
             EN
           </a>
           <span aria-hidden="true">/</span>
-          <a href={portfolioPaths.nl} lang="nl" hrefLang="nl" aria-label="NL, Nederlands"
+          <a href={portfolioPaths.nl + anchor} lang="nl" hrefLang="nl" aria-label="NL, Nederlands"
             aria-current={language === 'nl' ? 'page' : undefined}>
             NL
           </a>

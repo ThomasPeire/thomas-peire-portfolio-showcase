@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { test } from 'node:test';
 
 const origin = 'https://www.thomaspeire.be';
@@ -27,6 +27,16 @@ for (const { path, lang, heading, role, locale } of pages) {
     assert.doesNotMatch(body, /href="https?:\/\/(?:peerlab|thuis|homelab)\./);
   });
 
+  test(path + ' includes experience and technical details outside the galleries', () => {
+    const intro = html.match(/<p class="intro-text">(.*?)<\/p>/s)?.[1];
+    assert.match(intro, /2014/);
+    assert.match(intro, /technical lead/i);
+    const peerlab = html.match(/<li id="peerlab">(.*?)<\/li>/s)?.[1];
+    const thuis = html.match(/<li id="thuis">(.*?)<\/li>/s)?.[1];
+    assert.match(peerlab, lang === 'nl' ? /storingen/ : /outages/);
+    assert.match(thuis, lang === 'nl' ? /schaduw/ : /shadows/);
+  });
+
   test(path + ' has consistent search, social and profile metadata', () => {
     assert.ok(html.includes(`<html lang="${lang}">`));
     assert.ok(html.match(/<title>(.*?)<\/title>/)?.[1].includes(role));
@@ -50,6 +60,21 @@ for (const { path, lang, heading, role, locale } of pages) {
     }
   });
 }
+
+test('gallery previews and thumbnails match the published screenshots', () => {
+  const files = folder => readdirSync(folder).filter(file => file.endsWith('.webp')).sort();
+  const originals = files('dist/screenshots');
+  assert.ok(originals.length > 0);
+  for (const variant of ['thumbs', 'previews']) {
+    assert.deepEqual(files(`dist/${variant}/screenshots`), originals);
+  }
+  for (const file of originals) {
+    const thumbnail = statSync(`dist/thumbs/screenshots/${file}`).size;
+    const preview = statSync(`dist/previews/screenshots/${file}`).size;
+    const original = statSync(`dist/screenshots/${file}`).size;
+    assert.ok(thumbnail > 0 && thumbnail < preview && preview <= original, file);
+  }
+});
 
 test('robots and sitemap point to real canonical documents', () => {
   const robots = read('/robots.txt');

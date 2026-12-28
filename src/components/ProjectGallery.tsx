@@ -1,7 +1,8 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import { ArrowLeft, ArrowRight, ArrowUpRight, X, ZoomIn, ZoomOut } from 'lucide-react';
-import { useState, type ReactElement } from 'react';
+import { useEffect, useRef, useState, type ReactElement } from 'react';
 import { useHydrated } from '@/hooks/use-hydrated';
+import { useIsMobile } from '@/hooks/use-mobile';
 import { useTranslate } from '@/lib/language';
 
 // Keep the original names and labels stable for analytics in both languages.
@@ -52,7 +53,11 @@ function GalleryContent({ project }: { project: Project }) {
   const { name, detail, screenshots } = project;
   const [index, setIndex] = useState(0);
   const [zoomed, setZoomed] = useState(false);
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
+  const swiped = useRef(false);
   const { src, alt } = screenshots[index];
+  const mobile = useIsMobile();
+  const preview = !zoomed && (mobile || project.orientation === 'portrait');
   const count = screenshots.length;
   const ZoomIcon = zoomed ? ZoomOut : ZoomIn;
 
@@ -85,9 +90,29 @@ function GalleryContent({ project }: { project: Project }) {
           type="button"
           className="gallery-image"
           aria-label={zoomed ? t('Zoom out', 'Uitzoomen') : t('Zoom in', 'Inzoomen')}
-          onClick={() => setZoomed(!zoomed)}
+          onPointerDown={event => {
+            swiped.current = false;
+            swipeStart.current = !zoomed && event.isPrimary && event.pointerType === 'touch'
+              ? { x: event.clientX, y: event.clientY }
+              : null;
+          }}
+          onPointerCancel={() => { swipeStart.current = null; }}
+          onPointerUp={event => {
+            const start = swipeStart.current;
+            swipeStart.current = null;
+            if (!start || count < 2) return;
+            const dx = event.clientX - start.x;
+            const dy = event.clientY - start.y;
+            if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+            swiped.current = true;
+            show(index + (dx < 0 ? 1 : -1));
+          }}
+          onClick={event => {
+            // Some browsers also send a click at the end of a swipe.
+            if (!swiped.current || event.detail === 0) setZoomed(!zoomed);
+          }}
         >
-          <img key={src} src={src} alt={alt} />
+          <img key={src} src={preview ? `/previews${src}` : src} alt={alt} />
           <ZoomIcon size={19} aria-hidden="true" />
         </button>
       </div>
@@ -106,7 +131,7 @@ function GalleryContent({ project }: { project: Project }) {
               title={t(shot.label, shot.labelNl)}
               onClick={() => show(position)}
             >
-              <img src={shot.src} alt="" />
+              <img src={`/thumbs${shot.src}`} alt="" />
             </button>
           ))}
           <button type="button" aria-label={t('Next screenshot', 'Volgend screenshot')} onClick={() => show(index + 1)}>
@@ -131,8 +156,27 @@ function GalleryContent({ project }: { project: Project }) {
 
 export default function ProjectGallery({ project, children }: { project: Project; children: ReactElement }) {
   const hydrated = useHydrated();
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const syncGallery = () => setOpen(history.state?.portfolioGallery === project.name);
+    syncGallery();
+    window.addEventListener('popstate', syncGallery);
+    return () => window.removeEventListener('popstate', syncGallery);
+  }, [project.name]);
+
+  function changeOpen(next: boolean) {
+    // Keep the underlying section URL and use one history entry per gallery visit.
+    if (next) {
+      history.pushState({ ...history.state, portfolioGallery: project.name }, '');
+    } else if (history.state?.portfolioGallery === project.name) {
+      history.back();
+    }
+    setOpen(next);
+  }
+
   return (
-    <Dialog.Root>
+    <Dialog.Root open={open} onOpenChange={changeOpen}>
       <Dialog.Trigger
         asChild
         disabled={!hydrated}

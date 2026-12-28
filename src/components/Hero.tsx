@@ -44,8 +44,8 @@ const Hero = () => {
           </span>
         </h1>
         <p className="intro-text">{t(
-          'Full-stack developer, DevOps engineer and team lead. I build .NET apps and the infrastructure they run on.',
-          'Fullstackontwikkelaar, DevOps-engineer en teamlead. Ik bouw .NET-apps en de infrastructuur erachter.',
+          'I’ve been building software since 2014. As a technical lead, I work with my team on .NET apps and the infrastructure they run on.',
+          'Ik bouw software sinds 2014. Nu werk ik als technical lead met mijn team aan .NET-apps en de infrastructuur erachter.',
         )}</p>
         <div className="intro-links">
           <a className="project-button" href="#projects">

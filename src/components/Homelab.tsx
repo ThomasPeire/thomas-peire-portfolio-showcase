@@ -107,7 +107,15 @@ export default function Homelab() {
             `Bekijk de ${homelab.screenshots.length} screenshots van het homelab`,
           )}
         >
-          <img loading="lazy" src={overview.src} alt={overview.alt} width="1420" height="780" />
+          <img
+            loading="lazy"
+            src={overview.src}
+            srcSet={`/previews${overview.src} 800w, ${overview.src} 1420w`}
+            sizes="(max-width: 740px) 88vw, (max-width: 1400px) 45vw, 580px"
+            alt={overview.alt}
+            width="1420"
+            height="780"
+          />
           <span><Images size={17} aria-hidden="true" /> {homelab.screenshots.length} screenshots</span>
         </button>
       </ProjectGallery>

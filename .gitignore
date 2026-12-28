@@ -10,6 +10,8 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+public/thumbs/screenshots/
+public/previews/screenshots/
 *.local
 
 # Editor directories and files
