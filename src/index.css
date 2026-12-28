@@ -238,6 +238,10 @@
   margin-left: -0.045em;
 }
 
+.greeting {
+  display: block;
+}
+
 .surname {
   position: relative;
   white-space: nowrap;
@@ -634,22 +638,49 @@
     display: none;
   }
 
-  .intro, .project-grid, .about, .homelab {
+  .project-grid, .about, .homelab {
     grid-template-columns: 1fr;
   }
 
   .intro {
-    padding: 1.8rem 0 2rem;
-    gap: 1.5rem;
+    grid-template-columns: 58% 42%;
+    padding: 1.45rem 0 2rem;
   }
 
-  .intro h1, .contact-content h2 {
-    font-size: min(13.45vw, 4.9rem);
+  .intro-copy {
+    display: contents;
+  }
+
+  .location, .intro-text, .intro-links {
+    grid-column: 1 / -1;
   }
 
   .location {
     font-size: 0.75rem;
-    margin-bottom: 1.2rem;
+    margin-bottom: 1.45rem;
+  }
+
+  .intro h1 {
+    font-size: min(14.4vw, 5.25rem);
+  }
+
+  .greeting {
+    font-size: 0.57em;
+    font-weight: 580;
+    letter-spacing: -0.04em;
+    margin-bottom: 0.28em;
+  }
+
+  .surname {
+    display: block;
+    width: fit-content;
+  }
+
+  .portrait {
+    grid-area: 2 / 2;
+    width: 100%;
+    /* Align the portrait circle with the right edge of the text below. */
+    margin: 0.4rem 0 0 8.5%;
   }
 
   .intro-text {
@@ -664,9 +695,8 @@
     font-size: 0.95rem;
   }
 
-  .portrait {
-    width: min(62%, 15rem);
-    margin: 0 auto;
+  .contact-content h2 {
+    font-size: min(13.45vw, 4.9rem);
   }
 
   .portfolio-section {
@@ -765,10 +795,6 @@
     order: 1;
     width: 100%;
     justify-content: space-between;
-  }
-
-  .intro {
-    padding-top: 1.25rem;
   }
 }
 

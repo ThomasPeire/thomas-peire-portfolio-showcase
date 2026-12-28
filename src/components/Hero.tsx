@@ -36,7 +36,7 @@ const Hero = () => {
           {t('Belgium', 'België')} <LocalTime />
         </div>
         <h1 id="intro-title">
-          {t('Hey, I’m', 'Hey, ik ben')}{' '}<br />
+          <span className="greeting">{t('Hey, I’m', 'Hey, ik ben')}</span>{' '}
           Thomas <span className="surname">Peire<span className="period">.</span>
             <svg aria-hidden="true" viewBox="0 0 240 23" preserveAspectRatio="none">
               <path fill="currentColor" d="M3 16C51 4 142-5 230 6q14 4 2 6C156 7 71 11 7 22Q-3 23 3 16Z" />
