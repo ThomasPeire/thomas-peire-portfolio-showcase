@@ -1,34 +1,12 @@
-import { useHydrated } from '@/hooks/use-hydrated';
-import { Moon, Sun } from 'lucide-react';
-import { ThemeProvider, useTheme } from 'next-themes';
+import { ThemeProvider } from 'next-themes';
 import { useEffect, useState } from 'react';
 import About from '@/components/About';
 import Contact from '@/components/Contact';
 import Hero from '@/components/Hero';
 import Homelab from '@/components/Homelab';
 import Projects from '@/components/Projects';
+import ThemeToggle from '@/components/ThemeToggle';
 import { LanguageContext, portfolioPaths, useTranslate, type Language } from '@/lib/language';
-
-function ThemeToggle() {
-  const t = useTranslate();
-  const { theme, setTheme } = useTheme();
-  const mounted = useHydrated();
-  const nextTheme = mounted && theme === 'dark' ? 'light' : 'dark';
-  const Icon = nextTheme === 'light' ? Sun : Moon;
-
-  return (
-    <button
-      className="theme-toggle"
-      disabled={!mounted}
-      aria-label={nextTheme === 'light'
-        ? t('Switch to light mode', 'Licht thema inschakelen')
-        : t('Switch to dark mode', 'Donker thema inschakelen')}
-      onClick={() => setTheme(nextTheme)}
-    >
-      <Icon size={21} aria-hidden="true" />
-    </button>
-  );
-}
 
 function Header({ language }: { language: Language }) {
   const t = useTranslate();

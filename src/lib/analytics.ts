@@ -1,4 +1,4 @@
-import { portfolioLanguage } from './language';
+import { isComputerHelp, portfolioLanguage } from './language';
 
 declare global {
   interface Window {
@@ -8,7 +8,8 @@ declare global {
 
 export function startAnalytics() {
   // Keep the survey, privacy pages, local builds and error pages out of analytics.
-  if (location.origin !== 'https://www.thomaspeire.be' || !portfolioLanguage(location.pathname)) return;
+  if (location.origin !== 'https://www.thomaspeire.be') return;
+  if (!portfolioLanguage(location.pathname) && !isComputerHelp(location.pathname)) return;
   if (navigator.doNotTrack === '1' || ('globalPrivacyControl' in navigator && navigator.globalPrivacyControl)) return;
 
   const script = document.createElement('script');

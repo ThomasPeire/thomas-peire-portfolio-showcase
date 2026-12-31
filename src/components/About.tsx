@@ -1,7 +1,9 @@
-import { useTranslate } from '@/lib/language';
+import { useContext } from 'react';
+import { computerHelpPath, LanguageContext, useTranslate } from '@/lib/language';
 
 const About = () => {
   const t = useTranslate();
+  const language = useContext(LanguageContext);
 
   return (
     <section id="about" className="portfolio-section about" aria-labelledby="about-title">
@@ -19,6 +21,12 @@ const About = () => {
           'My family still measures my technical ability by whether I can get the printer working. Results vary.',
           'Thuis hangt mijn reputatie als IT’er nog altijd af van de vraag of ik de printer aan de praat krijg. Met wisselend succes.',
         )}</p>
+        {language === 'nl' && (
+          <p>
+            In Kortemark en wijde omstreken help ik ook met{' '}
+            <a className="text-link" href={computerHelpPath}>computers, hardware en websites</a>.
+          </p>
+        )}
       </div>
     </section>
   );
