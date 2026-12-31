@@ -61,6 +61,27 @@ for (const { path, lang, heading, role, locale } of pages) {
   });
 }
 
+test('/nl/computerhulp/ is a findable Dutch page linked from the Dutch portfolio only', () => {
+  const path = '/nl/computerhulp/';
+  const html = read(path + 'index.html');
+  const body = html.split('<body>')[1];
+  assert.ok(html.includes('<html lang="nl">'));
+  assert.match(html.match(/<title>(.*?)<\/title>/)[1], /Computerhulp.*Kortemark/);
+  assert.equal(html.match(/rel="canonical"/g)?.length, 1);
+  assert.ok(html.includes(`rel="canonical" href="${origin + path}"`));
+  assert.doesNotMatch(html, /noindex|hreflang="x-default"/i);
+  assert.equal(body.match(/<h1\b/g)?.length, 1);
+  assert.ok(body.includes('West-Vlaanderen'));
+  for (const href of ['tel:+32498822026', 'https://wa.me/32498822026', 'mailto:thomas.peire@outlook.com', '/privacy/']) {
+    assert.ok(body.includes(`href="${href}`), href);
+  }
+  const service = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+  assert.equal(service.url, origin + path);
+  assert.ok(read('/sitemap.xml').includes(`<loc>${origin + path}</loc>`));
+  assert.ok(read('/nl/index.html').includes(`href="${path}"`));
+  assert.ok(!read('/index.html').includes(`href="${path}"`));
+});
+
 test('gallery previews and thumbnails match the published screenshots', () => {
   const files = folder => readdirSync(folder).filter(file => file.endsWith('.webp')).sort();
   const originals = files('dist/screenshots');

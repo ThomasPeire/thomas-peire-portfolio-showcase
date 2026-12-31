@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { renderToStaticMarkup, renderToString } from 'react-dom/server';
 import App from './App';
-import { portfolioPaths, translator, type Language } from './lib/language';
+import { computerHelpPath, portfolioPaths, translator, type Language } from './lib/language';
 
 const origin = 'https://www.thomaspeire.be';
 const template = readFileSync('dist/index.html', 'utf8');
@@ -77,6 +77,40 @@ function portfolioHead(language: Language) {
   );
 }
 
+function computerHelpHead() {
+  const url = origin + computerHelpPath;
+  const title = 'Computerhulp en websites in regio Kortemark | Thomas Peire';
+  const description = 'Laptop of pc laten herstellen, virussen verwijderen, nieuwe hardware of een website laten maken? Thomas Peire helpt je in Kortemark en heel West-Vlaanderen.';
+  const service = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': url + '#service',
+    url,
+    name: 'Computerhulp en websites',
+    description,
+    provider: { '@type': 'Person', '@id': origin + '/#thomas-peire', name: 'Thomas Peire', url: origin + '/' },
+    areaServed: { '@type': 'AdministrativeArea', name: 'West-Vlaanderen' },
+  };
+
+  return (
+    <>
+      <title>{title}</title>
+      <meta name="description" content={description} />
+      <link rel="canonical" href={url} />
+      <meta property="og:type" content="website" />
+      <meta property="og:url" content={url} />
+      <meta property="og:locale" content="nl_BE" />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:image" content={origin + '/portfolio-nl.png'} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{
+        __html: JSON.stringify(service).replace(/</g, '\\u003c'),
+      }} />
+    </>
+  );
+}
+
 function renderPage(path: string, language: Language, head: React.ReactElement) {
   return template
     .replace('<html lang="en">', `<html lang="${language}">`)
@@ -84,12 +118,16 @@ function renderPage(path: string, language: Language, head: React.ReactElement) 
     .replace('<div id="root"></div>', () => `<div id="root">${renderToString(<App path={path} />)}</div>`);
 }
 
-for (const language of Object.keys(portfolioPaths) as Language[]) {
-  const path = portfolioPaths[language];
+function writePage(path: string, language: Language, head: React.ReactElement) {
   const directory = join('dist', path);
   mkdirSync(directory, { recursive: true });
-  writeFileSync(join(directory, 'index.html'), renderPage(path, language, portfolioHead(language)));
+  writeFileSync(join(directory, 'index.html'), renderPage(path, language, head));
 }
+
+for (const language of Object.keys(portfolioPaths) as Language[]) {
+  writePage(portfolioPaths[language], language, portfolioHead(language));
+}
+writePage(computerHelpPath, 'nl', computerHelpHead());
 
 writeFileSync('dist/404.html', renderPage('/404.html', 'en', (
   <>
