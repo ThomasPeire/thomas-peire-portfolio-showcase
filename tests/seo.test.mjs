@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { test } from 'node:test';
+import { changedUrls, key } from '../scripts/indexnow.mjs';
 
 const origin = 'https://www.thomaspeire.be';
 const read = path => readFileSync('dist' + path, 'utf8');
@@ -110,6 +111,26 @@ test('robots and sitemap point to real canonical documents', () => {
     assert.ok(html.includes(`rel="canonical" href="${url}"`), url);
     assert.doesNotMatch(html, /noindex/i);
   }
+});
+
+test('every sitemap page has a valid lastmod that is not in the future', () => {
+  const entries = [...read('/sitemap.xml').matchAll(/<url>(.*?)<\/url>/gs)].map(match => match[1]);
+  assert.ok(entries.length > 0);
+  for (const entry of entries) {
+    const date = entry.match(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/)?.[1];
+    assert.ok(date, entry);
+    // One day of slack: the build runs in UTC, the date is written in Belgian time.
+    assert.ok(Date.parse(date) <= Date.now() + 24 * 60 * 60 * 1000, entry);
+  }
+});
+
+test('IndexNow has a public key file and only gets new or changed pages', () => {
+  assert.equal(read(`/${key}.txt`), key);
+  const entry = (path, date) => `<url><loc>${origin + path}</loc><lastmod>${date}</lastmod></url>`;
+  const live = entry('/', '2026-01-01') + entry('/nl/', '2026-01-01');
+  const next = entry('/', '2026-01-01') + entry('/nl/', '2026-01-02') + entry('/new/', '2026-01-02');
+  assert.deepEqual(changedUrls(live, next), [origin + '/nl/', origin + '/new/']);
+  assert.deepEqual(changedUrls(next, next), []);
 });
 
 test('the 404 page stands alone and points to both languages', () => {
